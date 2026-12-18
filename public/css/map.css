@@ -1,0 +1,971 @@
+/* ========================================================
+   AMBIT Campus Navigator - Map & Navigation Styles
+   Mobile-First Layout: Desktop Side Panel + Mobile Bottom Sheet Drawer
+   ======================================================== */
+
+.campus-view-wrapper {
+  position: relative;
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+  display: flex;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+/* Map Main Canvas Area */
+.map-canvas-container {
+  position: relative;
+  flex: 1;
+  height: 100%;
+  width: 100%;
+  z-index: 1;
+}
+
+#outdoor-map {
+  width: 100%;
+  height: 100%;
+  background: #1e293b;
+}
+
+/* Fallback / Offline Notice Banner */
+.map-notice-banner {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  background: rgba(11, 29, 52, 0.95);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  padding: 6px 16px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  max-width: 90%;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.map-notice-banner .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 6px #38bdf8;
+}
+
+.map-notice-banner .btn-banner {
+  background: var(--ambit-rust-500);
+  color: #ffffff;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  margin-left: 4px;
+}
+
+/* Floating Map Controls */
+.map-floating-controls {
+  position: absolute;
+  right: 16px;
+  top: 20px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-control-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-full);
+  background: #ffffff;
+  color: var(--ambit-navy-900);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 1.15rem;
+}
+
+.map-control-btn:hover {
+  background: #f8fafc;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-xl);
+}
+
+.map-control-btn.active {
+  background: var(--ambit-rust-500);
+  color: #ffffff;
+  border-color: var(--ambit-rust-500);
+}
+
+.map-control-btn.tracking {
+  background: var(--ambit-blue-500);
+  color: #ffffff;
+  animation: pulse-blue 2s infinite;
+}
+
+@keyframes pulse-blue {
+  0% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(2, 132, 199, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(2, 132, 199, 0); }
+}
+
+/* Top Floating Guidance Banner (Active Route Mode) */
+.active-nav-banner {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 35;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-xl);
+  padding: 12px 18px;
+  display: none;
+  align-items: center;
+  gap: 16px;
+  width: 90%;
+  max-width: 480px;
+  border-left: 5px solid var(--ambit-rust-500);
+  animation: slideDown 0.3s ease;
+}
+
+.active-nav-banner.visible {
+  display: flex;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translate(-50%, -20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.nav-banner-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--ambit-rust-100);
+  color: var(--ambit-rust-500);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.nav-banner-info {
+  flex: 1;
+}
+
+.nav-banner-distance {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ambit-rust-500);
+  text-transform: uppercase;
+}
+
+.nav-banner-instruction {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ambit-navy-900);
+  line-height: 1.3;
+}
+
+.nav-banner-stop-btn {
+  background: #fee2e2;
+  color: #dc2626;
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.nav-banner-stop-btn:hover {
+  background: #fecaca;
+}
+
+/* ========================================================
+   DESKTOP SIDE PANEL & MOBILE BOTTOM SHEET
+   ======================================================== */
+
+.campus-sidebar {
+  width: 420px;
+  height: 100%;
+  background: #ffffff;
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  z-index: 20;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar-header {
+  padding: 1rem 1.25rem 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+/* Search Bar Floating / Embedded */
+.search-bar-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: #f1f5f9;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-full);
+  padding: 4px 14px;
+  transition: all 0.2s ease;
+}
+
+.search-bar-wrapper:focus-within {
+  background: #ffffff;
+  border-color: var(--ambit-rust-500);
+  box-shadow: 0 0 0 3px rgba(197, 59, 28, 0.12);
+}
+
+.search-icon {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  margin-right: 8px;
+}
+
+.search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  height: 38px;
+}
+
+.search-clear-btn {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 4px;
+  display: none;
+}
+
+.search-clear-btn.visible {
+  display: block;
+}
+
+/* Filter Chips Carousel */
+.filter-chips-container {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 0.75rem 0 0.25rem 0;
+  scrollbar-width: none;
+}
+
+.filter-chips-container::-webkit-scrollbar {
+  display: none;
+}
+
+.chip-btn {
+  flex-shrink: 0;
+  background: #f1f5f9;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.chip-btn:hover {
+  background: #e2e8f0;
+  color: var(--ambit-navy-900);
+}
+
+.chip-btn.active {
+  background: var(--ambit-navy-900);
+  color: #ffffff;
+}
+
+/* Sidebar Navigation Mode Tabs */
+.sidebar-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  background: #ffffff;
+}
+
+.sidebar-tab-btn {
+  flex: 1;
+  padding: 0.75rem 0.5rem;
+  background: none;
+  border: none;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sidebar-tab-btn.active {
+  color: var(--ambit-rust-500);
+  border-bottom-color: var(--ambit-rust-500);
+  background: #fffafa;
+}
+
+/* Sidebar Scrollable Body */
+.sidebar-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.25rem;
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+}
+
+/* Directions Panel */
+.directions-card {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
+.route-inputs-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.route-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.route-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.route-dot.start {
+  background: #64748b;
+  border: 2px solid #cbd5e1;
+}
+
+.route-dot.end {
+  background: var(--ambit-rust-500);
+  border: 2px solid #ffb8a8;
+}
+
+.route-select {
+  flex: 1;
+  padding: 0.65rem 0.75rem;
+  font-size: 0.88rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: #ffffff;
+  outline: none;
+  color: var(--text-main);
+}
+
+.route-select:focus {
+  border-color: var(--ambit-rust-500);
+}
+
+.swap-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f1f5f9;
+  border: 1px solid var(--border-color);
+  color: var(--ambit-navy-900);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  z-index: 5;
+}
+
+.swap-btn:hover {
+  background: #e2e8f0;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.route-action-row {
+  display: flex;
+  gap: 8px;
+}
+
+/* Route Result Summary Box */
+.route-summary-box {
+  background: linear-gradient(135deg, var(--ambit-navy-900) 0%, var(--ambit-navy-700) 100%);
+  color: #ffffff;
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: var(--shadow-md);
+  display: none;
+}
+
+.route-summary-box.visible {
+  display: block;
+}
+
+.route-stats-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.route-stat-val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.route-stat-lbl {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* Turn-by-Turn Steps List */
+.steps-list {
+  list-style: none;
+  margin-top: 1rem;
+}
+
+.step-item {
+  display: flex;
+  gap: 12px;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.85rem;
+}
+
+.step-item:last-child {
+  border-bottom: none;
+}
+
+.step-number {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ambit-rust-500);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-text {
+  flex: 1;
+  color: #e2e8f0;
+}
+
+.step-distance {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+/* Indoor Guidance Transition Box */
+.indoor-transition-box {
+  background: #f0fdfa;
+  border: 1px solid var(--ambit-teal-400);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  margin-top: 1rem;
+}
+
+.indoor-transition-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--ambit-teal-600);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.indoor-transition-text {
+  font-size: 0.85rem;
+  color: var(--text-main);
+  line-height: 1.4;
+  margin-bottom: 0.75rem;
+}
+
+/* Landmark Directory Cards */
+.directory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.directory-item {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.directory-item:hover {
+  border-color: var(--ambit-rust-500);
+  transform: translateX(3px);
+  box-shadow: var(--shadow-sm);
+}
+
+.dir-item-left {
+  flex: 1;
+}
+
+.dir-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+  margin-bottom: 4px;
+}
+
+.dir-badge.gate { background: #e0f2fe; color: #0284c7; }
+.dir-badge.facility { background: #fef3c7; color: #b45309; }
+.dir-badge.entrance { background: #dcfce7; color: #15803d; }
+.dir-badge.department { background: #f3e8ff; color: #7e22ce; }
+.dir-badge.classroom { background: #ffe4e6; color: #be123c; }
+
+.dir-item-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ambit-navy-900);
+}
+
+.dir-item-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.dir-item-action {
+  flex-shrink: 0;
+  margin-left: 10px;
+}
+
+/* ========================================================
+   FLOOR PLAN VIEWER PANE
+   ======================================================== */
+.floorplan-viewer-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: #0f172a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 40;
+}
+
+.floorplan-toolbar {
+  background: #1e293b;
+  color: #ffffff;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 10;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.floor-picker-group {
+  display: flex;
+  gap: 6px;
+}
+
+.floor-pick-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.floor-pick-btn.active {
+  background: var(--ambit-rust-500);
+  border-color: var(--ambit-rust-500);
+  color: #ffffff;
+}
+
+/* Clear readable styling for floor buttons when placed inside light sidebar tabs */
+#tab-pane-floorplan .floor-pick-btn {
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #1e293b;
+}
+
+#tab-pane-floorplan .floor-pick-btn.active {
+  background: var(--ambit-rust-500);
+  border-color: var(--ambit-rust-500);
+  color: #ffffff;
+}
+
+.floor-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.zoom-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zoom-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.floorplan-viewport {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  cursor: grab;
+  touch-action: none;
+  background: #09101d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.floorplan-viewport:active {
+  cursor: grabbing;
+}
+
+.floorplan-stage {
+  position: relative;
+  transform-origin: center center;
+  transition: transform 0.05s ease-out;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.floorplan-image {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  display: block;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  border-radius: 4px;
+}
+
+/* Staircase Marker on Floor Plans */
+.stair-marker-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 4;
+  pointer-events: none;
+  background: rgba(15, 23, 42, 0.85);
+  color: #fde047;
+  border: 1.5px solid #facc15;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.45);
+}
+
+/* Floor Plan Room Pin Markers */
+.room-marker-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.2s ease;
+}
+
+.room-marker-pin:hover {
+  transform: translate(-50%, -50%) scale(1.25);
+  z-index: 10;
+}
+
+.room-pin-beacon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ambit-rust-500);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 10px rgba(197, 59, 28, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.room-pin-beacon.highlighted {
+  background: #06b6d4;
+  border-color: #ffffff;
+  box-shadow: 0 0 20px #06b6d4;
+  animation: beacon-pulse 1.5s infinite;
+}
+
+@keyframes beacon-pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+  70% { transform: scale(1.3); box-shadow: 0 0 0 15px rgba(6, 182, 212, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+}
+
+/* Floating Room Details Sheet (When Pin Clicked) */
+.room-inspector-card {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 440px;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-xl);
+  z-index: 20;
+  display: none;
+  animation: slideUp 0.25s ease;
+  border-top: 4px solid var(--ambit-rust-500);
+}
+
+.room-inspector-card.visible {
+  display: block;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translate(-50%, 20px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.room-inspector-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+}
+
+.room-inspector-title {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--ambit-navy-900);
+}
+
+.room-inspector-num {
+  display: inline-block;
+  background: var(--ambit-rust-100);
+  color: var(--ambit-rust-500);
+  font-weight: 800;
+  font-size: 0.78rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+}
+
+.room-inspector-close {
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.room-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+}
+
+.room-info-item {
+  background: #f8fafc;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+}
+
+.room-info-label {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.room-info-value {
+  font-weight: 700;
+  color: var(--ambit-navy-900);
+}
+
+.room-directions-box {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  font-size: 0.82rem;
+  color: #166534;
+  margin-bottom: 1rem;
+}
+
+/* ========================================================
+   MOBILE BOTTOM SHEET DRAWER (Matching front design.webp)
+   ======================================================== */
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background: #ffffff;
+  border-top: 1px solid var(--border-color);
+  z-index: 45;
+  box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.mobile-nav-items {
+  display: flex;
+  height: 100%;
+}
+
+.mobile-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.mobile-nav-item.active {
+  color: var(--ambit-rust-500);
+}
+
+.mobile-nav-item i {
+  font-size: 1.25rem;
+}
+
+.mobile-drawer-handle {
+  width: 40px;
+  height: 5px;
+  background: #cbd5e1;
+  border-radius: var(--radius-full);
+  margin: 8px auto;
+  cursor: grab;
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 900px) {
+  .campus-view-wrapper {
+    flex-direction: column;
+    height: calc(100vh - var(--header-height) - var(--bottom-nav-height));
+  }
+
+  .mobile-bottom-nav {
+    display: block;
+  }
+
+  .campus-sidebar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 60%;
+    max-height: 85vh;
+    border-right: none;
+    border-top: 1px solid var(--border-color);
+    border-radius: 20px 20px 0 0;
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(calc(100% - 100px)); /* Peeking state */
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .campus-sidebar.expanded {
+    transform: translateY(0);
+  }
+
+  .campus-sidebar.collapsed {
+    transform: translateY(100%);
+  }
+
+  .map-floating-controls {
+    top: auto;
+    bottom: 120px;
+    right: 14px;
+  }
+}

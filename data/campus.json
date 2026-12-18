@@ -1,0 +1,2737 @@
+{
+  "config": {
+    "campusName": "Anuvartik Mirji Bharatesh Institute of Technology",
+    "shortName": "AMBIT",
+    "tagline": "Chandragiri Campus, Basavan Kudachi, Belagavi, Karnataka",
+    "officialWebsite": "https://ambit.edu.in/",
+    "googleMapsUrl": "https://maps.app.goo.gl/Z8tVd5TKiapB78G68",
+    "centerLat": 15.85625,
+    "centerLng": 74.57745,
+    "defaultZoom": 18,
+    "verifiedCoordinates": true
+  },
+  "users": [
+    {
+      "id": "usr-admin-1",
+      "name": "AMBIT Administrator",
+      "email": "admin@ambit.edu.in",
+      "passwordHash": "$2b$10$r1HjfJFckX6Hz5GQXBYLR.VoPZAha51ulibqNRS/nWcrBY2XXZ2G2",
+      "role": "admin",
+      "department": "Campus Administration",
+      "createdAt": "2026-11-22T07:35:59.440Z"
+    },
+    {
+      "id": "usr-student-1",
+      "name": "Rohan Patil (Student)",
+      "email": "student@ambit.edu.in",
+      "passwordHash": "$2b$10$r1HjfJFckX6Hz5GQXBYLR.kEN/imo0NMeq6IwehNGbcXFQtJf7shW",
+      "role": "user",
+      "department": "Computer Science & Engineering",
+      "createdAt": "2026-11-22T07:35:59.446Z"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm-1795340462867",
+      "name": "Gate 1",
+      "category": "gate",
+      "categoryLabel": "GATE",
+      "lat": 15.85757765829732,
+      "lng": 74.57587111573095,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Gate 1",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340484441",
+      "name": "Gate 2",
+      "category": "gate",
+      "categoryLabel": "GATE",
+      "lat": 15.856612685660677,
+      "lng": 74.57740492860302,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Gate 2",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340497360",
+      "name": "Gate 3",
+      "category": "gate",
+      "categoryLabel": "GATE",
+      "lat": 15.85582315916076,
+      "lng": 74.57816647205695,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Gate 3",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340516083",
+      "name": "Canteen",
+      "category": "canteen",
+      "categoryLabel": "CANTEEN",
+      "lat": 15.856647517640965,
+      "lng": 74.57708216110237,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Canteen",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340553559",
+      "name": "Xerox Shop",
+      "category": "xerox_shop",
+      "categoryLabel": "XEROX SHOP",
+      "lat": 15.856637197054843,
+      "lng": 74.57697751941082,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Xerox Shop",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340601656",
+      "name": "Sitting Area",
+      "category": "sitting_area",
+      "categoryLabel": "SITTING AREA",
+      "lat": 15.856277266283346,
+      "lng": 74.57571026503975,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Sitting Area",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340633561",
+      "name": "Flag Post",
+      "category": "other",
+      "categoryLabel": "OTHER",
+      "lat": 15.856008930379911,
+      "lng": 74.57604557562964,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": null,
+      "buildingId": null,
+      "buildingName": null,
+      "floorsServed": null,
+      "displayName": "Flag Post",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340659568",
+      "name": "Front Entrance",
+      "category": "entrance",
+      "categoryLabel": "ENTRANCE",
+      "lat": 15.855812838532453,
+      "lng": 74.5764009191425,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": "node-out-19",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "floorsServed": [
+        2,
+        3
+      ],
+      "displayName": "Front Entrance",
+      "number": null,
+      "tags": []
+    },
+    {
+      "id": "lm-1795340685549",
+      "name": "Back Entrance",
+      "category": "entrance",
+      "categoryLabel": "ENTRANCE",
+      "lat": 15.854917522017516,
+      "lng": 74.57747760169329,
+      "description": "",
+      "accessible": true,
+      "status": "published",
+      "nodeId": "node-out-25",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "floorsServed": [
+        2,
+        3
+      ],
+      "displayName": "Back Entrance",
+      "number": null,
+      "tags": []
+    }
+  ],
+  "rooms": [
+    {
+      "id": "rm-boys-cr-f2",
+      "roomNumber": "",
+      "name": "Boys CR",
+      "floor": 2,
+      "category": "boys_cr",
+      "department": "General",
+      "areaSqM": 40.33,
+      "coordX": 17.1,
+      "coordY": 79.6,
+      "preferredEntranceId": "lm-1795340659568",
+      "status": "published",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "stairsInfo": "West or East staircase near lobby",
+      "liftInfo": "West Lift (near Seminar Hall) or East Lift (near Computer Centre)",
+      "indoorDirections": ""
+    },
+    {
+      "id": "rm-chemistry-lab-f2",
+      "roomNumber": "",
+      "name": "Chemistry Lab",
+      "floor": 2,
+      "category": "lab",
+      "department": "Chemistry",
+      "areaSqM": 82.5,
+      "coordX": 12.9,
+      "coordY": 64.7,
+      "preferredEntranceId": "lm-1795340659568",
+      "status": "published",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "stairsInfo": "West or East staircase near lobby",
+      "liftInfo": "West Lift (near Seminar Hall) or East Lift (near Computer Centre)",
+      "indoorDirections": ""
+    },
+    {
+      "id": "rm-research-center-f3",
+      "roomNumber": "",
+      "name": "Research Center",
+      "floor": 3,
+      "category": "research",
+      "department": "Research",
+      "areaSqM": 62.5,
+      "coordX": 15.9,
+      "coordY": 73.8,
+      "preferredEntranceId": "lm-1795340659568",
+      "status": "published",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "stairsInfo": "West or East staircase (Central stairs also available)",
+      "liftInfo": "West Lift (near Seminar Hall) or East Lift (near Computer Centre)",
+      "indoorDirections": ""
+    },
+    {
+      "id": "rm-language-lab-f3",
+      "roomNumber": "",
+      "name": "Language Lab",
+      "floor": 3,
+      "category": "lab",
+      "department": "Languages",
+      "areaSqM": 46.33,
+      "coordX": 86.3,
+      "coordY": 73.8,
+      "preferredEntranceId": "lm-1795340685549",
+      "status": "published",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "stairsInfo": "West or East staircase (Central stairs also available)",
+      "liftInfo": "West Lift (near Seminar Hall) or East Lift (near Computer Centre)",
+      "indoorDirections": ""
+    }
+  ],
+  "pathNodes": [
+    {
+      "id": "node-out-1",
+      "name": "Shindoli Road Outer Perimeter Pt 1",
+      "lat": 15.85768,
+      "lng": 74.57587,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-2",
+      "name": "Shindoli Road Outer Perimeter Pt 2",
+      "lat": 15.85735,
+      "lng": 74.5766,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-3",
+      "name": "Shindoli Road Outer Perimeter Pt 3",
+      "lat": 15.85675,
+      "lng": 74.57755,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-4",
+      "name": "Shindoli Road Outer Perimeter Pt 4",
+      "lat": 15.85625,
+      "lng": 74.57805,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-5",
+      "name": "Shindoli Road Outer Perimeter Pt 5",
+      "lat": 15.85588,
+      "lng": 74.57845,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-6",
+      "name": "Shindoli Road Outer Perimeter Pt 6",
+      "lat": 15.85582,
+      "lng": 74.57817,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-7",
+      "name": "Gate 1 North Approach Road Pt 2",
+      "lat": 15.85758,
+      "lng": 74.57587,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-8",
+      "name": "Gate 1 North Approach Road Pt 3",
+      "lat": 15.85685,
+      "lng": 74.57595,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-9",
+      "name": "Gate 1 North Approach Road Pt 4",
+      "lat": 15.8566,
+      "lng": 74.576,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-10",
+      "name": "North Polytechnic Loop Road Pt 2",
+      "lat": 15.85692,
+      "lng": 74.5769,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-11",
+      "name": "North Polytechnic Loop Road Pt 3",
+      "lat": 15.85664,
+      "lng": 74.57698,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-12",
+      "name": "Main East-West Road (Canteen & Xerox) Pt 1",
+      "lat": 15.85655,
+      "lng": 74.57535,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-13",
+      "name": "Main East-West Road (Canteen & Xerox) Pt 4",
+      "lat": 15.85665,
+      "lng": 74.57708,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-14",
+      "name": "Main East-West Road (Canteen & Xerox) Pt 5",
+      "lat": 15.85661,
+      "lng": 74.5774,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-15",
+      "name": "West Boundary & MLBP Road Pt 2",
+      "lat": 15.8557,
+      "lng": 74.57542,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-16",
+      "name": "West Boundary & MLBP Road Pt 3",
+      "lat": 15.8548,
+      "lng": 74.57555,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-17",
+      "name": "Front Entrance Walkway (Sitting Area & Flag Post) Pt 2",
+      "lat": 15.85628,
+      "lng": 74.57595,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-18",
+      "name": "Front Entrance Walkway (Sitting Area & Flag Post) Pt 3",
+      "lat": 15.85601,
+      "lng": 74.57605,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-19",
+      "name": "Front Entrance Walkway (Sitting Area & Flag Post) Pt 4",
+      "lat": 15.85581,
+      "lng": 74.5764,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-20",
+      "name": "East Wing & Back Entrance Road Pt 1",
+      "lat": 15.85661,
+      "lng": 74.5773,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-21",
+      "name": "East Wing & Back Entrance Road Pt 2",
+      "lat": 15.8562,
+      "lng": 74.5777,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-22",
+      "name": "East Wing & Back Entrance Road Pt 4",
+      "lat": 15.8554,
+      "lng": 74.57825,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-23",
+      "name": "East Wing & Back Entrance Road Pt 5",
+      "lat": 15.8549,
+      "lng": 74.57815,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-24",
+      "name": "East Wing & Back Entrance Road Pt 6",
+      "lat": 15.85465,
+      "lng": 74.5778,
+      "type": "junction"
+    },
+    {
+      "id": "node-out-25",
+      "name": "East Wing & Back Entrance Road Pt 7",
+      "lat": 15.85492,
+      "lng": 74.57748,
+      "type": "junction"
+    }
+  ],
+  "pathEdges": [
+    {
+      "id": "edge-out-1",
+      "from": "node-out-1",
+      "to": "node-out-2",
+      "distance": 86,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-shindoli-perimeter"
+    },
+    {
+      "id": "edge-out-2",
+      "from": "node-out-2",
+      "to": "node-out-3",
+      "distance": 122,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-shindoli-perimeter"
+    },
+    {
+      "id": "edge-out-3",
+      "from": "node-out-3",
+      "to": "node-out-4",
+      "distance": 77,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-shindoli-perimeter"
+    },
+    {
+      "id": "edge-out-4",
+      "from": "node-out-4",
+      "to": "node-out-5",
+      "distance": 59,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-shindoli-perimeter"
+    },
+    {
+      "id": "edge-out-5",
+      "from": "node-out-5",
+      "to": "node-out-6",
+      "distance": 31,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-shindoli-perimeter"
+    },
+    {
+      "id": "edge-out-6",
+      "from": "node-out-1",
+      "to": "node-out-7",
+      "distance": 11,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-gate1"
+    },
+    {
+      "id": "edge-out-7",
+      "from": "node-out-7",
+      "to": "node-out-8",
+      "distance": 82,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-gate1"
+    },
+    {
+      "id": "edge-out-8",
+      "from": "node-out-8",
+      "to": "node-out-9",
+      "distance": 28,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-gate1"
+    },
+    {
+      "id": "edge-out-9",
+      "from": "node-out-8",
+      "to": "node-out-10",
+      "distance": 102,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-north-loop"
+    },
+    {
+      "id": "edge-out-10",
+      "from": "node-out-10",
+      "to": "node-out-11",
+      "distance": 32,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-north-loop"
+    },
+    {
+      "id": "edge-out-11",
+      "from": "node-out-12",
+      "to": "node-out-9",
+      "distance": 70,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-main-east-west"
+    },
+    {
+      "id": "edge-out-12",
+      "from": "node-out-9",
+      "to": "node-out-11",
+      "distance": 105,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-main-east-west"
+    },
+    {
+      "id": "edge-out-13",
+      "from": "node-out-11",
+      "to": "node-out-13",
+      "distance": 11,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-main-east-west"
+    },
+    {
+      "id": "edge-out-14",
+      "from": "node-out-13",
+      "to": "node-out-20",
+      "distance": 24,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-main-east-west"
+    },
+    {
+      "id": "edge-out-15",
+      "from": "node-out-20",
+      "to": "node-out-14",
+      "distance": 11,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-main-east-west"
+    },
+    {
+      "id": "edge-out-16",
+      "from": "node-out-14",
+      "to": "node-out-3",
+      "distance": 22,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-main-east-west"
+    },
+    {
+      "id": "edge-out-17",
+      "from": "node-out-12",
+      "to": "node-out-15",
+      "distance": 95,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-west-perimeter"
+    },
+    {
+      "id": "edge-out-18",
+      "from": "node-out-15",
+      "to": "node-out-16",
+      "distance": 101,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-west-perimeter"
+    },
+    {
+      "id": "edge-out-19",
+      "from": "node-out-9",
+      "to": "node-out-17",
+      "distance": 36,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-front-entrance"
+    },
+    {
+      "id": "edge-out-20",
+      "from": "node-out-17",
+      "to": "node-out-18",
+      "distance": 32,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-front-entrance"
+    },
+    {
+      "id": "edge-out-21",
+      "from": "node-out-18",
+      "to": "node-out-19",
+      "distance": 44,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-front-entrance"
+    },
+    {
+      "id": "edge-out-22",
+      "from": "node-out-14",
+      "to": "node-out-21",
+      "distance": 56,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-back-entrance"
+    },
+    {
+      "id": "edge-out-23",
+      "from": "node-out-21",
+      "to": "node-out-6",
+      "distance": 66,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-back-entrance"
+    },
+    {
+      "id": "edge-out-24",
+      "from": "node-out-6",
+      "to": "node-out-22",
+      "distance": 47,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-back-entrance"
+    },
+    {
+      "id": "edge-out-25",
+      "from": "node-out-22",
+      "to": "node-out-23",
+      "distance": 57,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-back-entrance"
+    },
+    {
+      "id": "edge-out-26",
+      "from": "node-out-23",
+      "to": "node-out-24",
+      "distance": 47,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-back-entrance"
+    },
+    {
+      "id": "edge-out-27",
+      "from": "node-out-24",
+      "to": "node-out-25",
+      "distance": 46,
+      "surface": "asphalt",
+      "status": "published",
+      "pathId": "path-out-back-entrance"
+    }
+  ],
+  "floorPlans": [
+    {
+      "id": "floor-2",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "floorLevel": 2,
+      "name": "Second Floor Plan",
+      "image": "/assets/floor2.jpeg",
+      "area": "3040 SQ. M.",
+      "width": 3432,
+      "height": 2200,
+      "published": true
+    },
+    {
+      "id": "floor-3",
+      "buildingId": "main-building",
+      "buildingName": "AMBIT Main Academic Block",
+      "floorLevel": 3,
+      "name": "Third Floor Plan",
+      "image": "/assets/floor3.jpeg",
+      "area": "3040 SQ. M.",
+      "width": 1308,
+      "height": 832,
+      "published": true
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "audit-1",
+      "timestamp": "2026-11-21T07:23:52.137Z",
+      "user": "system",
+      "action": "INITIAL_SEED",
+      "details": "System initialized verified campus landmarks, walking network, and floors 2 & 3 room plans."
+    },
+    {
+      "id": "audit-1795250469003",
+      "timestamp": "2026-11-21T08:41:09.003Z",
+      "user": "system",
+      "action": "ROAD_NETWORK_ENHANCEMENT",
+      "details": "Configured verified road network strictly matching red sketch with 9 numbered locations and detailed indoor Floor 2 & 3 directions."
+    },
+    {
+      "id": "audit-1795250660000",
+      "timestamp": "2026-11-21T08:44:20.000Z",
+      "user": "system",
+      "action": "ROAD_NETWORK_ENHANCEMENT",
+      "details": "Configured verified road network strictly matching red sketch with 9 numbered locations and detailed indoor Floor 2 & 3 directions."
+    },
+    {
+      "id": "audit-1795332959447",
+      "timestamp": "2026-11-22T07:35:59.447Z",
+      "user": "system",
+      "action": "ROAD_NETWORK_ENHANCEMENT",
+      "details": "Configured verified road network strictly matching red sketch with 9 numbered locations and detailed indoor Floor 2 & 3 directions."
+    },
+    {
+      "id": "audit-1795785822695",
+      "timestamp": "2026-11-27T13:23:42.695Z",
+      "user": "admin@ambit.edu.in",
+      "action": "CREATE_PATH",
+      "details": "Created floor-2 path \"QA Temporary Shortcut\" with 2 points"
+    },
+    {
+      "id": "audit-1795785822713",
+      "timestamp": "2026-11-27T13:23:42.713Z",
+      "user": "admin@ambit.edu.in",
+      "action": "DELETE_PATH",
+      "details": "Deleted floor-2 path \"QA Edited Shortcut\""
+    }
+  ],
+  "indoorNodes": [
+    {
+      "id": "in-node-f2-1",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR) Pt 1 (Floor 2)",
+      "floor": 2,
+      "coordX": 21,
+      "coordY": 94.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-2",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR) Pt 2 (Floor 2)",
+      "floor": 2,
+      "coordX": 18.5,
+      "coordY": 94.5,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f2-3",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 18.5,
+      "coordY": 89.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-4",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR) Pt 4 (Floor 2)",
+      "floor": 2,
+      "coordX": 18.5,
+      "coordY": 80,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-5",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR) Pt 5 (Floor 2)",
+      "floor": 2,
+      "coordX": 18.5,
+      "coordY": 72,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-6",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR) Pt 6 (Floor 2)",
+      "floor": 2,
+      "coordX": 18.5,
+      "coordY": 66.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-7",
+      "name": "Floor 2 - West Wing Cross Passage (Chemistry & Physics Lab) Pt 1 (Floor 2)",
+      "floor": 2,
+      "coordX": 12,
+      "coordY": 66.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-8",
+      "name": "Floor 2 - West Wing Cross Passage (Chemistry & Physics Lab) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 33.5,
+      "coordY": 66.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-9",
+      "name": "Floor 2 - West Wing Cross Passage (Chemistry & Physics Lab) Pt 4 (Floor 2)",
+      "floor": 2,
+      "coordX": 35.2,
+      "coordY": 64,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-10",
+      "name": "Floor 2 - West Diagonal Corridor (Seminar Hall & Lift) Pt 2 (Floor 2)",
+      "floor": 2,
+      "coordX": 25.5,
+      "coordY": 54,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-11",
+      "name": "Floor 2 - West Diagonal Corridor (Seminar Hall & Lift) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 35.2,
+      "coordY": 41.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-12",
+      "name": "Floor 2 - Administration & Dept Offices Corridor Pt 2 (Floor 2)",
+      "floor": 2,
+      "coordX": 35.2,
+      "coordY": 54,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-13",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 1 (Floor 2)",
+      "floor": 2,
+      "coordX": 35.2,
+      "coordY": 34,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-14",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 46.8,
+      "coordY": 41.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-15",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 4 (Floor 2)",
+      "floor": 2,
+      "coordX": 46.8,
+      "coordY": 45,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f2-16",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 6 (Floor 2)",
+      "floor": 2,
+      "coordX": 50,
+      "coordY": 41.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-17",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 7 (Floor 2)",
+      "floor": 2,
+      "coordX": 53,
+      "coordY": 41.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-18",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 8 (Floor 2)",
+      "floor": 2,
+      "coordX": 53,
+      "coordY": 45,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f2-19",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 10 (Floor 2)",
+      "floor": 2,
+      "coordX": 66,
+      "coordY": 41.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-20",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs) Pt 11 (Floor 2)",
+      "floor": 2,
+      "coordX": 66,
+      "coordY": 34,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-21",
+      "name": "Floor 2 - East Central Hallway (Faculty Room) Pt 2 (Floor 2)",
+      "floor": 2,
+      "coordX": 66,
+      "coordY": 55,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-22",
+      "name": "Floor 2 - East Central Hallway (Faculty Room) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 66,
+      "coordY": 64,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-23",
+      "name": "Floor 2 - East Central Hallway (Faculty Room) Pt 4 (Floor 2)",
+      "floor": 2,
+      "coordX": 67.8,
+      "coordY": 66.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-24",
+      "name": "Floor 2 - East Diagonal Corridor (Computer Centre & Lift) Pt 2 (Floor 2)",
+      "floor": 2,
+      "coordX": 74.5,
+      "coordY": 54,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-25",
+      "name": "Floor 2 - East Diagonal Corridor (Computer Centre & Lift) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 81.8,
+      "coordY": 66.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-26",
+      "name": "Floor 2 - East Wing Cross Passage (Exam Store & Classroom 1) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 88.5,
+      "coordY": 66.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-27",
+      "name": "Floor 2 - East Lobby Approach (Back Entrance Landing) Pt 2 (Floor 2)",
+      "floor": 2,
+      "coordX": 81.8,
+      "coordY": 80,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f2-28",
+      "name": "Floor 2 - East Lobby Approach (Back Entrance Landing) Pt 3 (Floor 2)",
+      "floor": 2,
+      "coordX": 81.8,
+      "coordY": 94.5,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f2-29",
+      "name": "Floor 2 - East Lobby Approach (Back Entrance Landing) Pt 4 (Floor 2)",
+      "floor": 2,
+      "coordX": 79,
+      "coordY": 94.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-30",
+      "name": "Floor 3 - West Lobby Approach (Research Center) Pt 1 (Floor 3)",
+      "floor": 3,
+      "coordX": 20.5,
+      "coordY": 96,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-31",
+      "name": "Floor 3 - West Lobby Approach (Research Center) Pt 2 (Floor 3)",
+      "floor": 3,
+      "coordX": 18,
+      "coordY": 96,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f3-32",
+      "name": "Floor 3 - West Lobby Approach (Research Center) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 18,
+      "coordY": 91,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-33",
+      "name": "Floor 3 - West Lobby Approach (Research Center) Pt 4 (Floor 3)",
+      "floor": 3,
+      "coordX": 18,
+      "coordY": 80,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-34",
+      "name": "Floor 3 - West Lobby Approach (Research Center) Pt 5 (Floor 3)",
+      "floor": 3,
+      "coordX": 18,
+      "coordY": 71,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-35",
+      "name": "Floor 3 - West Wing Cross Passage (Lecture Hall MCA 2 & Tutorial) Pt 1 (Floor 3)",
+      "floor": 3,
+      "coordX": 11.5,
+      "coordY": 71,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-36",
+      "name": "Floor 3 - West Wing Cross Passage (Lecture Hall MCA 2 & Tutorial) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 32,
+      "coordY": 71,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-37",
+      "name": "Floor 3 - West Wing Cross Passage (Lecture Hall MCA 2 & Tutorial) Pt 4 (Floor 3)",
+      "floor": 3,
+      "coordX": 34.2,
+      "coordY": 68,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-38",
+      "name": "Floor 3 - West Diagonal Corridor (Seminar Hall-MCA & Lift) Pt 2 (Floor 3)",
+      "floor": 3,
+      "coordX": 26,
+      "coordY": 58,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-39",
+      "name": "Floor 3 - West Diagonal Corridor (Seminar Hall-MCA & Lift) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 34.2,
+      "coordY": 45,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-40",
+      "name": "Floor 3 - MCA Faculty Hallway Pt 2 (Floor 3)",
+      "floor": 3,
+      "coordX": 34.2,
+      "coordY": 56,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-41",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 1 (Floor 3)",
+      "floor": 3,
+      "coordX": 34.2,
+      "coordY": 35.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-42",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 47.2,
+      "coordY": 45,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-43",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 4 (Floor 3)",
+      "floor": 3,
+      "coordX": 47.2,
+      "coordY": 48,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f3-44",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 6 (Floor 3)",
+      "floor": 3,
+      "coordX": 50,
+      "coordY": 45,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-45",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 7 (Floor 3)",
+      "floor": 3,
+      "coordX": 52.2,
+      "coordY": 45,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-46",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 8 (Floor 3)",
+      "floor": 3,
+      "coordX": 52.2,
+      "coordY": 48,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f3-47",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 10 (Floor 3)",
+      "floor": 3,
+      "coordX": 65,
+      "coordY": 45,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-48",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls) Pt 11 (Floor 3)",
+      "floor": 3,
+      "coordX": 65,
+      "coordY": 35.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-49",
+      "name": "Floor 3 - East Central Hallway (EC Lab 1 & 2) Pt 2 (Floor 3)",
+      "floor": 3,
+      "coordX": 65,
+      "coordY": 58,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-50",
+      "name": "Floor 3 - East Central Hallway (EC Lab 1 & 2) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 65,
+      "coordY": 68.5,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-51",
+      "name": "Floor 3 - East Central Hallway (EC Lab 1 & 2) Pt 4 (Floor 3)",
+      "floor": 3,
+      "coordX": 67,
+      "coordY": 71,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-52",
+      "name": "Floor 3 - East Diagonal Corridor (Computer Centre-MCA & Lift) Pt 2 (Floor 3)",
+      "floor": 3,
+      "coordX": 73,
+      "coordY": 58,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-53",
+      "name": "Floor 3 - East Diagonal Corridor (Computer Centre-MCA & Lift) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 80.3,
+      "coordY": 71,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-54",
+      "name": "Floor 3 - East Wing Cross Passage (Lecture Hall 4 & Lecture Hall 5) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 87.5,
+      "coordY": 71,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-55",
+      "name": "Floor 3 - East Lobby Approach (Language Lab) Pt 2 (Floor 3)",
+      "floor": 3,
+      "coordX": 80,
+      "coordY": 82,
+      "type": "corridor"
+    },
+    {
+      "id": "in-node-f3-56",
+      "name": "Floor 3 - East Lobby Approach (Language Lab) Pt 3 (Floor 3)",
+      "floor": 3,
+      "coordX": 79.5,
+      "coordY": 97,
+      "type": "stairs"
+    },
+    {
+      "id": "in-node-f3-57",
+      "name": "Floor 3 - East Lobby Approach (Language Lab) Pt 4 (Floor 3)",
+      "floor": 3,
+      "coordX": 77,
+      "coordY": 97,
+      "type": "corridor"
+    }
+  ],
+  "indoorEdges": [
+    {
+      "id": "in-edge-1",
+      "from": "in-node-f2-1",
+      "to": "in-node-f2-2",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-lobby"
+    },
+    {
+      "id": "in-edge-2",
+      "from": "in-node-f2-2",
+      "to": "in-node-f2-3",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-lobby"
+    },
+    {
+      "id": "in-edge-3",
+      "from": "in-node-f2-3",
+      "to": "in-node-f2-4",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-lobby"
+    },
+    {
+      "id": "in-edge-4",
+      "from": "in-node-f2-4",
+      "to": "in-node-f2-5",
+      "distance": 3,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-lobby"
+    },
+    {
+      "id": "in-edge-5",
+      "from": "in-node-f2-5",
+      "to": "in-node-f2-6",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-lobby"
+    },
+    {
+      "id": "in-edge-6",
+      "from": "in-node-f2-7",
+      "to": "in-node-f2-6",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-horizontal"
+    },
+    {
+      "id": "in-edge-7",
+      "from": "in-node-f2-6",
+      "to": "in-node-f2-8",
+      "distance": 11,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-horizontal"
+    },
+    {
+      "id": "in-edge-8",
+      "from": "in-node-f2-8",
+      "to": "in-node-f2-9",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-horizontal"
+    },
+    {
+      "id": "in-edge-9",
+      "from": "in-node-f2-6",
+      "to": "in-node-f2-10",
+      "distance": 7,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-diagonal"
+    },
+    {
+      "id": "in-edge-10",
+      "from": "in-node-f2-10",
+      "to": "in-node-f2-11",
+      "distance": 9,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-diagonal"
+    },
+    {
+      "id": "in-edge-11",
+      "from": "in-node-f2-9",
+      "to": "in-node-f2-12",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-central"
+    },
+    {
+      "id": "in-edge-12",
+      "from": "in-node-f2-12",
+      "to": "in-node-f2-11",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-west-central"
+    },
+    {
+      "id": "in-edge-13",
+      "from": "in-node-f2-13",
+      "to": "in-node-f2-11",
+      "distance": 3,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-14",
+      "from": "in-node-f2-11",
+      "to": "in-node-f2-14",
+      "distance": 9,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-15",
+      "from": "in-node-f2-14",
+      "to": "in-node-f2-15",
+      "distance": 1,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-16",
+      "from": "in-node-f2-14",
+      "to": "in-node-f2-16",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-17",
+      "from": "in-node-f2-16",
+      "to": "in-node-f2-17",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-18",
+      "from": "in-node-f2-17",
+      "to": "in-node-f2-18",
+      "distance": 1,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-19",
+      "from": "in-node-f2-17",
+      "to": "in-node-f2-19",
+      "distance": 10,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-20",
+      "from": "in-node-f2-19",
+      "to": "in-node-f2-20",
+      "distance": 3,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-main-spine"
+    },
+    {
+      "id": "in-edge-21",
+      "from": "in-node-f2-19",
+      "to": "in-node-f2-21",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-central"
+    },
+    {
+      "id": "in-edge-22",
+      "from": "in-node-f2-21",
+      "to": "in-node-f2-22",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-central"
+    },
+    {
+      "id": "in-edge-23",
+      "from": "in-node-f2-22",
+      "to": "in-node-f2-23",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-central"
+    },
+    {
+      "id": "in-edge-24",
+      "from": "in-node-f2-19",
+      "to": "in-node-f2-24",
+      "distance": 8,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-diagonal"
+    },
+    {
+      "id": "in-edge-25",
+      "from": "in-node-f2-24",
+      "to": "in-node-f2-25",
+      "distance": 7,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-diagonal"
+    },
+    {
+      "id": "in-edge-26",
+      "from": "in-node-f2-23",
+      "to": "in-node-f2-25",
+      "distance": 11,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-horizontal"
+    },
+    {
+      "id": "in-edge-27",
+      "from": "in-node-f2-25",
+      "to": "in-node-f2-26",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-horizontal"
+    },
+    {
+      "id": "in-edge-28",
+      "from": "in-node-f2-25",
+      "to": "in-node-f2-27",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-lobby"
+    },
+    {
+      "id": "in-edge-29",
+      "from": "in-node-f2-27",
+      "to": "in-node-f2-28",
+      "distance": 6,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-lobby"
+    },
+    {
+      "id": "in-edge-30",
+      "from": "in-node-f2-28",
+      "to": "in-node-f2-29",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 2,
+      "pathId": "path-f2-east-lobby"
+    },
+    {
+      "id": "in-edge-31",
+      "from": "in-node-f3-30",
+      "to": "in-node-f3-31",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-lobby"
+    },
+    {
+      "id": "in-edge-32",
+      "from": "in-node-f3-31",
+      "to": "in-node-f3-32",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-lobby"
+    },
+    {
+      "id": "in-edge-33",
+      "from": "in-node-f3-32",
+      "to": "in-node-f3-33",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-lobby"
+    },
+    {
+      "id": "in-edge-34",
+      "from": "in-node-f3-33",
+      "to": "in-node-f3-34",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-lobby"
+    },
+    {
+      "id": "in-edge-35",
+      "from": "in-node-f3-35",
+      "to": "in-node-f3-34",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-horizontal"
+    },
+    {
+      "id": "in-edge-36",
+      "from": "in-node-f3-34",
+      "to": "in-node-f3-36",
+      "distance": 11,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-horizontal"
+    },
+    {
+      "id": "in-edge-37",
+      "from": "in-node-f3-36",
+      "to": "in-node-f3-37",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-horizontal"
+    },
+    {
+      "id": "in-edge-38",
+      "from": "in-node-f3-34",
+      "to": "in-node-f3-38",
+      "distance": 8,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-diagonal"
+    },
+    {
+      "id": "in-edge-39",
+      "from": "in-node-f3-38",
+      "to": "in-node-f3-39",
+      "distance": 8,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-diagonal"
+    },
+    {
+      "id": "in-edge-40",
+      "from": "in-node-f3-37",
+      "to": "in-node-f3-40",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-central"
+    },
+    {
+      "id": "in-edge-41",
+      "from": "in-node-f3-40",
+      "to": "in-node-f3-39",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-west-central"
+    },
+    {
+      "id": "in-edge-42",
+      "from": "in-node-f3-41",
+      "to": "in-node-f3-39",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-43",
+      "from": "in-node-f3-39",
+      "to": "in-node-f3-42",
+      "distance": 10,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-44",
+      "from": "in-node-f3-42",
+      "to": "in-node-f3-43",
+      "distance": 1,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-45",
+      "from": "in-node-f3-42",
+      "to": "in-node-f3-44",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-46",
+      "from": "in-node-f3-44",
+      "to": "in-node-f3-45",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-47",
+      "from": "in-node-f3-45",
+      "to": "in-node-f3-46",
+      "distance": 1,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-48",
+      "from": "in-node-f3-45",
+      "to": "in-node-f3-47",
+      "distance": 10,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-49",
+      "from": "in-node-f3-47",
+      "to": "in-node-f3-48",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-main-spine"
+    },
+    {
+      "id": "in-edge-50",
+      "from": "in-node-f3-47",
+      "to": "in-node-f3-49",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-central"
+    },
+    {
+      "id": "in-edge-51",
+      "from": "in-node-f3-49",
+      "to": "in-node-f3-50",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-central"
+    },
+    {
+      "id": "in-edge-52",
+      "from": "in-node-f3-50",
+      "to": "in-node-f3-51",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-central"
+    },
+    {
+      "id": "in-edge-53",
+      "from": "in-node-f3-47",
+      "to": "in-node-f3-52",
+      "distance": 8,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-diagonal"
+    },
+    {
+      "id": "in-edge-54",
+      "from": "in-node-f3-52",
+      "to": "in-node-f3-53",
+      "distance": 8,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-diagonal"
+    },
+    {
+      "id": "in-edge-55",
+      "from": "in-node-f3-51",
+      "to": "in-node-f3-53",
+      "distance": 10,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-horizontal"
+    },
+    {
+      "id": "in-edge-56",
+      "from": "in-node-f3-53",
+      "to": "in-node-f3-54",
+      "distance": 5,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-horizontal"
+    },
+    {
+      "id": "in-edge-57",
+      "from": "in-node-f3-53",
+      "to": "in-node-f3-55",
+      "distance": 4,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-lobby"
+    },
+    {
+      "id": "in-edge-58",
+      "from": "in-node-f3-55",
+      "to": "in-node-f3-56",
+      "distance": 6,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-lobby"
+    },
+    {
+      "id": "in-edge-59",
+      "from": "in-node-f3-56",
+      "to": "in-node-f3-57",
+      "distance": 2,
+      "surface": "tile",
+      "status": "published",
+      "floor": 3,
+      "pathId": "path-f3-east-lobby"
+    },
+    {
+      "id": "edge-stairs-west-f2-f3",
+      "from": "in-node-f2-2",
+      "to": "in-node-f3-31",
+      "distance": 14,
+      "isVertical": true,
+      "verticalType": "stairs",
+      "status": "published"
+    },
+    {
+      "id": "edge-stairs-east-f2-f3",
+      "from": "in-node-f2-28",
+      "to": "in-node-f3-56",
+      "distance": 14,
+      "isVertical": true,
+      "verticalType": "stairs",
+      "status": "published"
+    },
+    {
+      "id": "edge-stairs-central-left-f2-f3",
+      "from": "in-node-f2-15",
+      "to": "in-node-f3-43",
+      "distance": 12,
+      "isVertical": true,
+      "verticalType": "stairs",
+      "status": "published"
+    },
+    {
+      "id": "edge-stairs-central-right-f2-f3",
+      "from": "in-node-f2-18",
+      "to": "in-node-f3-46",
+      "distance": 12,
+      "isVertical": true,
+      "verticalType": "stairs",
+      "status": "published"
+    }
+  ],
+  "entranceLobbies": [
+    {
+      "id": "link-front-f2",
+      "entranceName": "Front Entrance",
+      "entranceMatch": [
+        "front entrance",
+        "entrance 1"
+      ],
+      "floor": 2,
+      "lobbyNodeId": "in-lobby-front-f2",
+      "lobbyName": "Lobby beside Boys CR",
+      "referenceRoom": "Boys CR",
+      "status": "inactive"
+    },
+    {
+      "id": "link-back-f2",
+      "entranceName": "Back Entrance",
+      "entranceMatch": [
+        "back entrance",
+        "entrance 2"
+      ],
+      "floor": 2,
+      "lobbyNodeId": "in-lobby-back-f2",
+      "lobbyName": "Lobby beside Chemistry Lab",
+      "referenceRoom": "Chemistry Lab",
+      "status": "inactive"
+    },
+    {
+      "id": "link-front-f3",
+      "entranceName": "Front Entrance",
+      "entranceMatch": [
+        "front entrance",
+        "entrance 1"
+      ],
+      "floor": 3,
+      "lobbyNodeId": "in-lobby-front-f3",
+      "lobbyName": "Lobby beside Research Center",
+      "referenceRoom": "Research Center",
+      "status": "inactive"
+    },
+    {
+      "id": "link-back-f3",
+      "entranceName": "Back Entrance",
+      "entranceMatch": [
+        "back entrance",
+        "entrance 2"
+      ],
+      "floor": 3,
+      "lobbyNodeId": "in-lobby-back-f3",
+      "lobbyName": "Lobby beside Language Lab",
+      "referenceRoom": "Language Lab",
+      "status": "inactive"
+    }
+  ],
+  "categories": [
+    {
+      "id": "gate",
+      "label": "Campus Gate",
+      "type": "outdoor"
+    },
+    {
+      "id": "entrance",
+      "label": "Building Entrance",
+      "type": "outdoor"
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby",
+      "type": "indoor"
+    },
+    {
+      "id": "classroom",
+      "label": "Classroom",
+      "type": "indoor"
+    },
+    {
+      "id": "lab",
+      "label": "Laboratory",
+      "type": "indoor"
+    },
+    {
+      "id": "research",
+      "label": "Research Center",
+      "type": "indoor"
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "type": "indoor"
+    },
+    {
+      "id": "office",
+      "label": "Office",
+      "type": "both"
+    },
+    {
+      "id": "seminar_hall",
+      "label": "Seminar Hall",
+      "type": "indoor"
+    },
+    {
+      "id": "washroom",
+      "label": "Washroom",
+      "type": "indoor"
+    },
+    {
+      "id": "boys_cr",
+      "label": "Boys CR",
+      "type": "indoor"
+    },
+    {
+      "id": "girls_cr",
+      "label": "Girls CR",
+      "type": "indoor"
+    },
+    {
+      "id": "canteen",
+      "label": "Canteen",
+      "type": "outdoor"
+    },
+    {
+      "id": "xerox_shop",
+      "label": "Xerox Shop",
+      "type": "outdoor"
+    },
+    {
+      "id": "sitting_area",
+      "label": "Sitting Area",
+      "type": "outdoor"
+    },
+    {
+      "id": "parking",
+      "label": "Parking",
+      "type": "outdoor"
+    },
+    {
+      "id": "stairs",
+      "label": "Stairs",
+      "type": "indoor"
+    },
+    {
+      "id": "lift",
+      "label": "Lift",
+      "type": "indoor"
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "type": "both"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "main-building",
+      "name": "AMBIT Main Academic Block",
+      "floors": [
+        2,
+        3
+      ]
+    }
+  ],
+  "walkwayPaths": [
+    {
+      "id": "path-out-shindoli-perimeter",
+      "name": "Shindoli Road Outer Perimeter",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.85768,
+          "lng": 74.57587
+        },
+        {
+          "lat": 15.85735,
+          "lng": 74.5766
+        },
+        {
+          "lat": 15.85675,
+          "lng": 74.57755
+        },
+        {
+          "lat": 15.85625,
+          "lng": 74.57805
+        },
+        {
+          "lat": 15.85588,
+          "lng": 74.57845
+        },
+        {
+          "lat": 15.85582,
+          "lng": 74.57817
+        }
+      ],
+      "attachedLocations": [
+        "lm-1795340462867",
+        "lm-1795340484441",
+        "lm-1795340497360"
+      ]
+    },
+    {
+      "id": "path-out-gate1",
+      "name": "Gate 1 North Approach Road",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.85768,
+          "lng": 74.57587
+        },
+        {
+          "lat": 15.85758,
+          "lng": 74.57587
+        },
+        {
+          "lat": 15.85685,
+          "lng": 74.57595
+        },
+        {
+          "lat": 15.8566,
+          "lng": 74.576
+        }
+      ],
+      "attachedLocations": [
+        "lm-1795340462867"
+      ]
+    },
+    {
+      "id": "path-out-north-loop",
+      "name": "North Polytechnic Loop Road",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.85685,
+          "lng": 74.57595
+        },
+        {
+          "lat": 15.85692,
+          "lng": 74.5769
+        },
+        {
+          "lat": 15.85664,
+          "lng": 74.57698
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-out-main-east-west",
+      "name": "Main East-West Road (Canteen & Xerox)",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.85655,
+          "lng": 74.57535
+        },
+        {
+          "lat": 15.8566,
+          "lng": 74.576
+        },
+        {
+          "lat": 15.85664,
+          "lng": 74.57698
+        },
+        {
+          "lat": 15.85665,
+          "lng": 74.57708
+        },
+        {
+          "lat": 15.85661,
+          "lng": 74.5774
+        },
+        {
+          "lat": 15.85675,
+          "lng": 74.57755
+        }
+      ],
+      "attachedLocations": [
+        "lm-1795340484441",
+        "lm-1795340516083",
+        "lm-1795340553559"
+      ]
+    },
+    {
+      "id": "path-out-west-perimeter",
+      "name": "West Boundary & MLBP Road",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.85655,
+          "lng": 74.57535
+        },
+        {
+          "lat": 15.8557,
+          "lng": 74.57542
+        },
+        {
+          "lat": 15.8548,
+          "lng": 74.57555
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-out-front-entrance",
+      "name": "Front Entrance Walkway (Sitting Area & Flag Post)",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.8566,
+          "lng": 74.576
+        },
+        {
+          "lat": 15.85628,
+          "lng": 74.57595
+        },
+        {
+          "lat": 15.85601,
+          "lng": 74.57605
+        },
+        {
+          "lat": 15.85581,
+          "lng": 74.5764
+        }
+      ],
+      "attachedLocations": [
+        "lm-1795340601656",
+        "lm-1795340633561",
+        "lm-1795340659568"
+      ]
+    },
+    {
+      "id": "path-out-back-entrance",
+      "name": "East Wing & Back Entrance Road",
+      "layer": "outdoor",
+      "status": "published",
+      "coordinates": [
+        {
+          "lat": 15.85661,
+          "lng": 74.5773
+        },
+        {
+          "lat": 15.8562,
+          "lng": 74.5777
+        },
+        {
+          "lat": 15.85582,
+          "lng": 74.57817
+        },
+        {
+          "lat": 15.8554,
+          "lng": 74.57825
+        },
+        {
+          "lat": 15.8549,
+          "lng": 74.57815
+        },
+        {
+          "lat": 15.85465,
+          "lng": 74.5778
+        },
+        {
+          "lat": 15.85492,
+          "lng": 74.57748
+        }
+      ],
+      "attachedLocations": [
+        "lm-1795340497360",
+        "lm-1795340685549"
+      ]
+    },
+    {
+      "id": "path-f2-west-lobby",
+      "name": "Floor 2 - West Lobby Approach (Boys CR & Girls CR)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 21,
+          "y": 94.5
+        },
+        {
+          "x": 18.5,
+          "y": 94.5
+        },
+        {
+          "x": 18.5,
+          "y": 89.5
+        },
+        {
+          "x": 18.5,
+          "y": 80
+        },
+        {
+          "x": 18.5,
+          "y": 72
+        },
+        {
+          "x": 18.5,
+          "y": 66.5
+        }
+      ],
+      "attachedLocations": [
+        "in-lobby-front-f2",
+        "rm-boys-cr-f2",
+        "rm-girls-cr-f2"
+      ]
+    },
+    {
+      "id": "path-f2-west-horizontal",
+      "name": "Floor 2 - West Wing Cross Passage (Chemistry & Physics Lab)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 12,
+          "y": 66.5
+        },
+        {
+          "x": 18.5,
+          "y": 66.5
+        },
+        {
+          "x": 33.5,
+          "y": 66.5
+        },
+        {
+          "x": 35.2,
+          "y": 64
+        }
+      ],
+      "attachedLocations": [
+        "rm-chemistry-lab-f2",
+        "rm-physics-lab-f2"
+      ]
+    },
+    {
+      "id": "path-f2-west-diagonal",
+      "name": "Floor 2 - West Diagonal Corridor (Seminar Hall & Lift)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 18.5,
+          "y": 66.5
+        },
+        {
+          "x": 25.5,
+          "y": 54
+        },
+        {
+          "x": 35.2,
+          "y": 41.5
+        }
+      ],
+      "attachedLocations": [
+        "rm-1795703337113"
+      ]
+    },
+    {
+      "id": "path-f2-west-central",
+      "name": "Floor 2 - Administration & Dept Offices Corridor",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 35.2,
+          "y": 64
+        },
+        {
+          "x": 35.2,
+          "y": 54
+        },
+        {
+          "x": 35.2,
+          "y": 41.5
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f2-main-spine",
+      "name": "Floor 2 - Central Spine (Classrooms, Startup Hub, Central Stairs)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 35.2,
+          "y": 34
+        },
+        {
+          "x": 35.2,
+          "y": 41.5
+        },
+        {
+          "x": 46.8,
+          "y": 41.5
+        },
+        {
+          "x": 46.8,
+          "y": 45
+        },
+        {
+          "x": 46.8,
+          "y": 41.5
+        },
+        {
+          "x": 50,
+          "y": 41.5
+        },
+        {
+          "x": 53,
+          "y": 41.5
+        },
+        {
+          "x": 53,
+          "y": 45
+        },
+        {
+          "x": 53,
+          "y": 41.5
+        },
+        {
+          "x": 66,
+          "y": 41.5
+        },
+        {
+          "x": 66,
+          "y": 34
+        }
+      ],
+      "attachedLocations": [
+        "stair-central-f2"
+      ]
+    },
+    {
+      "id": "path-f2-east-central",
+      "name": "Floor 2 - East Central Hallway (Faculty Room)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 66,
+          "y": 41.5
+        },
+        {
+          "x": 66,
+          "y": 55
+        },
+        {
+          "x": 66,
+          "y": 64
+        },
+        {
+          "x": 67.8,
+          "y": 66.5
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f2-east-diagonal",
+      "name": "Floor 2 - East Diagonal Corridor (Computer Centre & Lift)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 66,
+          "y": 41.5
+        },
+        {
+          "x": 74.5,
+          "y": 54
+        },
+        {
+          "x": 81.8,
+          "y": 66.5
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f2-east-horizontal",
+      "name": "Floor 2 - East Wing Cross Passage (Exam Store & Classroom 1)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 67.8,
+          "y": 66.5
+        },
+        {
+          "x": 81.8,
+          "y": 66.5
+        },
+        {
+          "x": 88.5,
+          "y": 66.5
+        }
+      ],
+      "attachedLocations": [
+        "rm-1795340774330"
+      ]
+    },
+    {
+      "id": "path-f2-east-lobby",
+      "name": "Floor 2 - East Lobby Approach (Back Entrance Landing)",
+      "layer": "floor-2",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 81.8,
+          "y": 66.5
+        },
+        {
+          "x": 81.8,
+          "y": 80
+        },
+        {
+          "x": 81.8,
+          "y": 94.5
+        },
+        {
+          "x": 79,
+          "y": 94.5
+        }
+      ],
+      "attachedLocations": [
+        "in-lobby-back-f2"
+      ]
+    },
+    {
+      "id": "path-f3-west-lobby",
+      "name": "Floor 3 - West Lobby Approach (Research Center)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 20.5,
+          "y": 96
+        },
+        {
+          "x": 18,
+          "y": 96
+        },
+        {
+          "x": 18,
+          "y": 91
+        },
+        {
+          "x": 18,
+          "y": 80
+        },
+        {
+          "x": 18,
+          "y": 71
+        }
+      ],
+      "attachedLocations": [
+        "in-lobby-front-f3"
+      ]
+    },
+    {
+      "id": "path-f3-west-horizontal",
+      "name": "Floor 3 - West Wing Cross Passage (Lecture Hall MCA 2 & Tutorial)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 11.5,
+          "y": 71
+        },
+        {
+          "x": 18,
+          "y": 71
+        },
+        {
+          "x": 32,
+          "y": 71
+        },
+        {
+          "x": 34.2,
+          "y": 68
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f3-west-diagonal",
+      "name": "Floor 3 - West Diagonal Corridor (Seminar Hall-MCA & Lift)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 18,
+          "y": 71
+        },
+        {
+          "x": 26,
+          "y": 58
+        },
+        {
+          "x": 34.2,
+          "y": 45
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f3-west-central",
+      "name": "Floor 3 - MCA Faculty Hallway",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 34.2,
+          "y": 68
+        },
+        {
+          "x": 34.2,
+          "y": 56
+        },
+        {
+          "x": 34.2,
+          "y": 45
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f3-main-spine",
+      "name": "Floor 3 - Central Spine (Central Library, Central Stairs & Lecture Halls)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 34.2,
+          "y": 35.5
+        },
+        {
+          "x": 34.2,
+          "y": 45
+        },
+        {
+          "x": 47.2,
+          "y": 45
+        },
+        {
+          "x": 47.2,
+          "y": 48
+        },
+        {
+          "x": 47.2,
+          "y": 45
+        },
+        {
+          "x": 50,
+          "y": 45
+        },
+        {
+          "x": 52.2,
+          "y": 45
+        },
+        {
+          "x": 52.2,
+          "y": 48
+        },
+        {
+          "x": 52.2,
+          "y": 45
+        },
+        {
+          "x": 65,
+          "y": 45
+        },
+        {
+          "x": 65,
+          "y": 35.5
+        }
+      ],
+      "attachedLocations": [
+        "stair-central-f3"
+      ]
+    },
+    {
+      "id": "path-f3-east-central",
+      "name": "Floor 3 - East Central Hallway (EC Lab 1 & 2)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 65,
+          "y": 45
+        },
+        {
+          "x": 65,
+          "y": 58
+        },
+        {
+          "x": 65,
+          "y": 68.5
+        },
+        {
+          "x": 67,
+          "y": 71
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f3-east-diagonal",
+      "name": "Floor 3 - East Diagonal Corridor (Computer Centre-MCA & Lift)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 65,
+          "y": 45
+        },
+        {
+          "x": 73,
+          "y": 58
+        },
+        {
+          "x": 80.3,
+          "y": 71
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f3-east-horizontal",
+      "name": "Floor 3 - East Wing Cross Passage (Lecture Hall 4 & Lecture Hall 5)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 67,
+          "y": 71
+        },
+        {
+          "x": 80.3,
+          "y": 71
+        },
+        {
+          "x": 87.5,
+          "y": 71
+        }
+      ],
+      "attachedLocations": []
+    },
+    {
+      "id": "path-f3-east-lobby",
+      "name": "Floor 3 - East Lobby Approach (Language Lab)",
+      "layer": "floor-3",
+      "status": "published",
+      "coordinates": [
+        {
+          "x": 80.3,
+          "y": 71
+        },
+        {
+          "x": 80,
+          "y": 82
+        },
+        {
+          "x": 79.5,
+          "y": 97
+        },
+        {
+          "x": 77,
+          "y": 97
+        }
+      ],
+      "attachedLocations": [
+        "in-lobby-back-f3"
+      ]
+    }
+  ]
+}

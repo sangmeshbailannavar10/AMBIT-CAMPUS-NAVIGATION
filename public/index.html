@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AMBIT Campus Navigator | Anuvartik Mirji Bharatesh Institute of Technology</title>
+  <meta name="description" content="Official Mobile-First Campus Navigation for Anuvartik Mirji Bharatesh Institute of Technology (AMBIT), Basavan Kudachi, Belagavi, Karnataka.">
+  <link rel="icon" type="image/jpeg" href="/assets/logo.jpeg">
+
+  <!-- Leaflet CSS for High-Fidelity Satellite Map Fallback -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <!-- App Styles -->
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/map.css">
+</head>
+<body>
+
+  <!-- APP HEADER -->
+  <header class="app-header">
+    <div class="brand-wrapper" data-link href="/">
+      <img src="/assets/logo.jpeg" alt="AMBIT Logo" class="brand-logo">
+      <div class="brand-text">
+        <div class="brand-title">
+          <span>AMBIT</span>
+          <span class="brand-tag">NAVIGATOR</span>
+        </div>
+        <div class="brand-sub">Bharatesh Institute of Technology, Belagavi</div>
+      </div>
+    </div>
+
+    <nav class="header-nav">
+      <a href="/" class="nav-link" id="nav-home-link" data-link>Home</a>
+      <a href="/campus" class="nav-link primary-nav" id="nav-campus-link" data-link>Campus Map</a>
+      <a href="/admin" class="nav-link" id="nav-admin-link" data-link style="display:none;">Admin Portal</a>
+      <a href="/login" class="nav-link" id="nav-login-link" data-link>Login</a>
+      <a href="/logout" class="nav-link" id="nav-logout-link" data-link style="display:none;">Logout</a>
+
+      <div class="user-badge" id="nav-user-container" style="display:none;">
+        <span id="nav-user-name">User</span>
+        <span class="role-tag" id="nav-user-role">USER</span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ========================================================
+       PAGE VIEW 1: HOME (/)
+       ======================================================== -->
+  <main id="view-home" class="page-view active">
+    <div class="home-container">
+      
+      <!-- Hero Card -->
+      <section class="home-hero-card">
+        <div class="home-hero-content">
+          <span class="hero-motto">तेजस्वि नावधीतमस्तु • ESTD 1962 (BET)</span>
+          <h1 class="hero-title">Anuvartik Mirji Bharatesh Institute of Technology</h1>
+          <p class="hero-subtitle">Bharatesh Candragiri Campus, Basavan Kudachi Extension, Belagavi - 591124</p>
+          <p class="hero-description">
+            Welcome to the official AMBIT Campus Navigator. Easily locate academic departments, lecture halls, computer centers, engineering laboratories, student amenities, and get walking directions across our campus or straight to your classroom.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/campus" class="btn btn-primary" data-link>
+              <span>🧭</span>
+              <span>Open Campus Map</span>
+            </a>
+            <a href="https://ambit.edu.in/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+              <span>🌐</span>
+              <span>Official College Website ↗</span>
+            </a>
+            <a href="https://maps.app.goo.gl/Z8tVd5TKiapB78G68" target="_blank" rel="noopener noreferrer" class="btn btn-navy">
+              <span>📍</span>
+              <span>Google Maps Location ↗</span>
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <span class="stat-number">3,040 m²</span>
+              <span class="stat-label">Floor Area Per Level</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">AICTE</span>
+              <span class="stat-label">Approved Institution</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">VTU</span>
+              <span class="stat-label">Affiliated University</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">9+</span>
+              <span class="stat-label">Verified Landmarks</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Campus Map Preview Card -->
+      <section class="home-preview-card">
+        <div class="preview-header">
+          <div class="preview-title-box">
+            <h3>Interactive Campus Overview</h3>
+            <p>Satellite mapping of gates, pathways, main academic blocks, and student services</p>
+          </div>
+          <a href="/campus" class="btn btn-primary btn-sm" data-link>Explore Full Map ➔</a>
+        </div>
+
+        <div class="preview-map-box">
+          <img src="/assets/campus-satellite.png" alt="AMBIT Campus Satellite View" class="preview-map-img">
+          <div class="preview-map-overlay">
+            <div class="preview-landmark-pills">
+              <span class="landmark-pill">🚪 1. Gate 2</span>
+              <span class="landmark-pill">☕ 2. Canteen</span>
+              <span class="landmark-pill">🖨️ 3. Xerox Shop</span>
+              <span class="landmark-pill">🌳 4. Sitting area</span>
+              <span class="landmark-pill">🚩 5. Flag post</span>
+              <span class="landmark-pill">🚪 6. Gate 3</span>
+              <span class="landmark-pill">🏛️ 7. Entrance 2</span>
+              <span class="landmark-pill">🏛️ 8. Entrance 1</span>
+              <span class="landmark-pill">🚪 9. Gate 1</span>
+            </div>
+            <div style="font-size:0.85rem; font-weight:700;">
+              Tap "Open Campus Map" for live GPS blue-dot navigation & indoor floor plans.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Access Destinations Grid -->
+      <section>
+        <h3 class="home-section-title">
+          <span>🏛️</span>
+          <span>Quick Campus Destinations</span>
+        </h3>
+
+        <div class="quick-links-grid">
+          <div class="quick-card" onclick="window.setRouteDestination('rm-principal')">
+            <div class="quick-card-icon">🏛️</div>
+            <div class="quick-card-title">Principal Cabin & Board Room</div>
+            <div class="quick-card-desc">Floor 2, Central Concourse. Executive administration and academic directorate.</div>
+          </div>
+
+          <div class="quick-card" onclick="window.setRouteDestination('rm-307')">
+            <div class="quick-card-icon">📚</div>
+            <div class="quick-card-title">Central Library (400 m²)</div>
+            <div class="quick-card-desc">Floor 3, North Wing. 400 sq. meters reference library, digital repository, and reading hall.</div>
+          </div>
+
+          <div class="quick-card teal" onclick="window.setRouteDestination('rm-219-220')">
+            <div class="quick-card-icon">💻</div>
+            <div class="quick-card-title">Computer Centre & Labs</div>
+            <div class="quick-card-desc">Floor 2 & 3 East Wing. High performance computing and programming labs.</div>
+          </div>
+
+          <div class="quick-card teal" onclick="window.setRouteDestination('rm-223')">
+            <div class="quick-card-icon">🚀</div>
+            <div class="quick-card-title">Startup Hub & Incubation</div>
+            <div class="quick-card-desc">Floor 2, 225 sq. meters innovation hub for student entrepreneurship and projects.</div>
+          </div>
+
+          <div class="quick-card blue" onclick="window.setRouteDestination('lm-canteen')">
+            <div class="quick-card-icon">☕</div>
+            <div class="quick-card-title">AMBIT Canteen</div>
+            <div class="quick-card-desc">Campus cafeteria serving breakfast, meals, coffee, and refreshments.</div>
+          </div>
+
+          <div class="quick-card blue" onclick="window.setRouteDestination('lm-xerox-shop')">
+            <div class="quick-card-icon">🖨️</div>
+            <div class="quick-card-title">Xerox & Stationery Shop</div>
+            <div class="quick-card-desc">Reprography, spiral binding, and academic course supplies.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- College Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-col">
+          <h4>About AMBIT</h4>
+          <p style="line-height:1.6; font-size:0.82rem;">
+            Anuvartik Mirji Bharatesh Institute of Technology is managed by Bharatesh Education Trust (BET, Estd. 1962). Approved by AICTE, New Delhi, Recognized by Govt. of Karnataka, and Affiliated to VTU, Belagavi.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Campus Address</h4>
+          <p style="line-height:1.6; font-size:0.82rem;">
+            Bharatesh Candragiri Campus,<br>
+            Basavan Kudachi Extension,<br>
+            Shindolli Road, Belagavi - 591124,<br>
+            Karnataka, India.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="https://ambit.edu.in/" target="_blank">Official College Website</a></li>
+            <li><a href="https://maps.app.goo.gl/Z8tVd5TKiapB78G68" target="_blank">Google Maps Location</a></li>
+            <li><a href="/campus" data-link>Interactive Campus Map</a></li>
+            <li><a href="/login" data-link>Administrator Sign In</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 Anuvartik Mirji Bharatesh Institute of Technology (AMBIT). All rights reserved.</div>
+        <div>Built for Mobile & Desktop Navigation • GPS Live Geolocation Supported</div>
+      </div>
+    </footer>
+  </main>
+
+
+  <!-- ========================================================
+       PAGE VIEW 2: CAMPUS (/campus)
+       ======================================================== -->
+  <main id="view-campus" class="page-view">
+    <div class="campus-view-wrapper">
+      
+      <!-- DESKTOP CONTROL SIDEBAR & MOBILE BOTTOM SHEET -->
+      <aside class="campus-sidebar" id="campus-sidebar">
+        <!-- Mobile Drawer Drag Handle -->
+        <div class="mobile-drawer-handle" id="mobile-drawer-handle"></div>
+
+        <div class="sidebar-header">
+          <!-- Admin Manage Locations Quick Button (Visible when admin is signed in) -->
+          <div id="campus-admin-bar" style="display:none; margin-bottom:8px;">
+            <a href="/admin" class="btn btn-navy btn-sm btn-block" data-link style="display:flex; align-items:center; justify-content:center; gap:6px; border:1px solid #38bdf8; font-weight:700;">
+              <span>⚙️</span>
+              <span>Manage Locations</span>
+            </a>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="search-bar-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="campus-search-input" class="search-input" placeholder="Search gate, room 203, library, canteen...">
+            <button id="search-clear-btn" class="search-clear-btn" title="Clear">✕</button>
+          </div>
+
+          <!-- Quick Filter Chips -->
+          <div class="filter-chips-container">
+            <button class="chip-btn active" data-filter="all">All</button>
+            <button class="chip-btn" data-filter="gate">Gates</button>
+            <button class="chip-btn" data-filter="entrance">Entrances</button>
+            <button class="chip-btn" data-filter="facility">Facilities</button>
+            <button class="chip-btn" data-filter="department">Departments</button>
+            <button class="chip-btn" data-filter="classrooms">Classrooms & Labs</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Mode Tabs -->
+        <div class="sidebar-tabs">
+          <button class="sidebar-tab-btn active" data-tab="directory">
+            <span>📋</span>
+            <span>Directory</span>
+          </button>
+          <button class="sidebar-tab-btn" data-tab="directions">
+            <span>🧭</span>
+            <span>Directions</span>
+          </button>
+          <button class="sidebar-tab-btn" data-tab="floorplan">
+            <span>🏢</span>
+            <span>Floor Plans</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Content Panes -->
+        <div class="sidebar-content">
+          
+          <!-- TAB 1: DIRECTORY -->
+          <div id="tab-pane-directory" class="tab-pane active">
+            <div id="directory-list" class="directory-list">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- TAB 2: DIRECTIONS -->
+          <div id="tab-pane-directions" class="tab-pane">
+            <div class="directions-card">
+
+              <!-- Live GPS Location & Manual Controls Row -->
+              <div class="location-trigger-row" style="display:flex; gap:8px; margin-bottom:10px;">
+                <button id="btn-use-my-location" type="button" class="btn btn-secondary btn-sm" style="flex:1; display:flex; align-items:center; justify-content:center; gap:6px; font-weight:700; background:#0b1d34; border:1px solid #38bdf8; color:#38bdf8;" title="Detect live GPS coordinates and set as start location">
+                  <span class="gps-pulse-icon">📍</span>
+                  <span id="btn-use-my-location-text">Use My Location</span>
+                </button>
+                <button id="btn-choose-manual-start" type="button" class="btn btn-secondary btn-sm" style="display:flex; align-items:center; gap:5px; font-size:11px;" title="Pick campus gate or landmark manually">
+                  <span>🏛️</span>
+                  <span>Manual Start</span>
+                </button>
+              </div>
+
+              <!-- Live GPS Status & Accuracy Banner -->
+              <div id="directions-gps-status" class="gps-status-card" style="display:none; margin-bottom:10px;"></div>
+
+              <div class="route-inputs-wrapper">
+                <!-- From -->
+                <div class="route-input-row">
+                  <div class="route-dot start" title="Start Point"></div>
+                  <select id="route-from-select" class="route-select">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+
+                <!-- Swap Button -->
+                <button id="btn-swap-route" class="swap-btn" title="Swap Start and Destination">⇅</button>
+
+                <!-- To -->
+                <div class="route-input-row">
+                  <div class="route-dot end" title="Destination"></div>
+                  <select id="route-to-select" class="route-select">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+              </div>
+
+              <div class="route-action-row" style="display:flex; gap:8px;">
+                <button id="btn-calculate-route" class="btn btn-primary" style="flex:1;">
+                  <span>🚶</span>
+                  <span>Get Directions</span>
+                </button>
+                <button id="btn-clear-route" class="btn btn-secondary" onclick="App.stopActiveNavigation()" title="Clear Directions" style="padding:0 12px;">
+                  ✕ Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Route Summary & Step-by-Step Directions -->
+            <div id="route-summary-box" class="route-summary-box">
+              <div class="route-stats-grid">
+                <div>
+                  <div class="route-stat-val" id="route-dist-val">-- m</div>
+                  <div class="route-stat-lbl">Distance</div>
+                </div>
+                <div>
+                  <div class="route-stat-val" id="route-time-val">-- mins</div>
+                  <div class="route-stat-lbl">Est. Walk Time</div>
+                </div>
+                <div>
+                  <div class="route-stat-val" id="route-steps-count">--</div>
+                  <div class="route-stat-lbl">Steps</div>
+                </div>
+              </div>
+
+              <!-- Optional Voice Directions Control (Off by default) -->
+              <div id="voice-directions-bar" style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:8px; padding:8px 10px; margin-top:10px;">
+                <label style="display:flex; align-items:center; gap:6px; font-size:0.8rem; font-weight:700; color:#e2e8f0; cursor:pointer; margin:0;">
+                  <input type="checkbox" id="voice-directions-toggle" onchange="App.toggleVoiceDirections(this.checked)" style="cursor:pointer;">
+                  <span>🔊 Voice Directions</span>
+                </label>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" id="btn-voice-play" class="btn btn-teal btn-sm" onclick="App.playVoiceDirections()" style="padding:4px 10px; font-size:0.75rem;" disabled>▶ Play</button>
+                  <button type="button" id="btn-voice-stop" class="btn btn-secondary btn-sm" onclick="App.stopVoiceDirections()" style="padding:4px 10px; font-size:0.75rem;">⏹ Stop</button>
+                </div>
+              </div>
+
+              <!-- Indoor Transition Info Card (When Target is Classroom) -->
+              <div id="route-indoor-guidance" style="display:none;"></div>
+
+              <!-- Step by Step List -->
+              <div style="font-size:0.8rem; font-weight:700; color:#cbd5e1; text-transform:uppercase; margin-top:1rem;">
+                Step-by-Step Directions:
+              </div>
+              <ul id="route-steps-list" class="steps-list">
+                <!-- Populated dynamically -->
+              </ul>
+            </div>
+          </div>
+
+          <!-- TAB 3: FLOOR PLAN LIST -->
+          <div id="tab-pane-floorplan" class="tab-pane">
+            <div style="margin-bottom:1rem;">
+              <h4 style="font-size:0.95rem; margin-bottom:0.6rem;">Indoor Navigation & Floor Plans</h4>
+
+              <!-- Building Selection -->
+              <div style="margin-bottom:0.75rem;">
+                <label style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:4px;">Select Building:</label>
+                <select id="sidebar-building-select" class="form-select" style="width:100%; font-size:12px; padding:6px 10px; background:var(--bg-card); color:var(--text-main); border:1px solid var(--border-color); border-radius:6px;">
+                  <option value="main-building">AMBIT Main Academic Block (Basavan Kudachi)</option>
+                </select>
+              </div>
+
+              <!-- Floor Selection -->
+              <div style="margin-bottom:0.75rem;">
+                <label style="font-size:11px; font-weight:800; text-transform:uppercase; color:var(--text-muted); display:block; margin-bottom:4px;">Select Floor Level:</label>
+                <div class="floor-picker-group">
+                  <button class="floor-pick-btn active" data-floor="2" onclick="FloorPlanViewer.loadFloor(2)">Second Floor (3,040 m²)</button>
+                  <button class="floor-pick-btn" data-floor="3" onclick="FloorPlanViewer.loadFloor(3)">Third Floor (3,040 m²)</button>
+                </div>
+              </div>
+
+              <div style="background:rgba(2, 132, 199, 0.08); border:1px solid rgba(2, 132, 199, 0.2); border-radius:8px; padding:10px; margin-bottom:1rem; font-size:0.8rem; line-height:1.4;">
+                <div style="font-weight:700; color:#0284c7; margin-bottom:4px;">🏛️ Direct Entrance Access:</div>
+                <div style="color:var(--text-muted); margin-bottom:6px;">
+                  • <strong>Front Entrance:</strong> Leads directly to Floor 2 (Boys CR Lobby) and Floor 3 (Research Center Lobby).<br>
+                  • <strong>Back Entrance:</strong> Leads directly to Floor 2 (Chemistry Lab Lobby) and Floor 3 (Language Lab Lobby).
+                </div>
+                <div style="font-size:0.75rem; color:var(--text-muted);">
+                  Tap any beacon pin on the architectural blueprint to inspect departments, square meters, stairs, and elevator connections.
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- MAP CANVAS CONTAINER -->
+      <div class="map-canvas-container">
+        
+        <!-- Live Map Status Notice Banner -->
+        <div id="map-notice-banner" class="map-notice-banner">
+          <span class="dot"></span>
+          <span>Loading AMBIT Campus Map...</span>
+        </div>
+
+        <!-- Active Turn-by-Turn Navigation Status Banner -->
+        <div id="active-nav-banner" class="active-nav-banner">
+          <div class="nav-banner-icon">🚶</div>
+          <div class="nav-banner-info">
+            <div class="nav-banner-distance" id="nav-banner-dist">-- M</div>
+            <div class="nav-banner-instruction" id="nav-banner-instruction">Head along campus path</div>
+          </div>
+          <button id="btn-confirm-stage" class="btn btn-teal btn-sm" style="display:none; font-weight:700; white-space:nowrap;"></button>
+          <button id="btn-stop-nav" class="nav-banner-stop-btn">Stop</button>
+        </div>
+
+        <!-- Floating Map Action Buttons -->
+        <div class="map-floating-controls">
+          <button id="btn-floating-manage-locations" class="map-control-btn admin-only" title="Manage Locations (Admin)" onclick="App.navigateTo('/admin')" style="display:none; background:#0b1d34; color:#38bdf8; border:2px solid #38bdf8;">
+            <span>⚙️</span>
+          </button>
+          <button id="btn-toggle-sketch" class="map-control-btn" title="Toggle Hand-drawn Red Roads Sketch Overlay" onclick="CampusMap.toggleSketchOverlay()">
+            <span>🗺️</span>
+          </button>
+          <button id="btn-track-location" class="map-control-btn" title="Use My Location (Live GPS)">
+            <span>📍</span>
+          </button>
+          <button id="btn-recenter-map" class="map-control-btn" title="Recenter on AMBIT Campus">
+            <span>🎯</span>
+          </button>
+        </div>
+
+        <!-- Main Outdoor Map Div -->
+        <div id="outdoor-map"></div>
+
+        <!-- FLOOR PLAN CANVAS VIEWER (Toggled when Floors tab or Entrance is active) -->
+        <div id="floorplan-viewer-wrapper" class="floorplan-viewer-wrapper" style="display:none;">
+          <div class="floorplan-toolbar">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button class="btn btn-secondary btn-sm" onclick="App.backToOutdoorMap()" style="font-weight:700;">
+                ← Back to Campus Map
+              </button>
+              <div class="floor-picker-group">
+                <button class="floor-pick-btn active" data-floor="2" onclick="FloorPlanViewer.loadFloor(2)">Floor 2</button>
+                <button class="floor-pick-btn" data-floor="3" onclick="FloorPlanViewer.loadFloor(3)">Floor 3</button>
+              </div>
+            </div>
+
+            <div style="font-size:0.88rem; font-weight:800; color:#38bdf8;" id="floorplan-title">Second Floor Plan • AMBIT Main Academic Block</div>
+
+            <div class="floor-zoom-controls">
+              <button class="zoom-btn" onclick="FloorPlanViewer.zoomIn()" title="Zoom In">+</button>
+              <button class="zoom-btn" onclick="FloorPlanViewer.zoomOut()" title="Zoom Out">−</button>
+              <button class="zoom-btn" onclick="FloorPlanViewer.resetView()" title="Reset">⟲</button>
+            </div>
+          </div>
+
+          <!-- Indoor Walking Directions Toolbar -->
+          <div id="indoor-routing-bar" style="background:#0f172a; padding:8px 14px; border-bottom:1px solid rgba(255,255,255,0.1); display:flex; flex-wrap:wrap; gap:8px; align-items:center; z-index:10;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:11px; font-weight:800; color:#38bdf8; text-transform:uppercase;">Building:</span>
+              <select id="indoor-building-select" class="form-select" style="font-size:12px; padding:4px 8px; height:32px; background:#1e293b; color:#fff; border:1px solid #334155;">
+                <option value="main-building">AMBIT Main Academic Block</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span style="font-size:11px; font-weight:800; color:#38bdf8; text-transform:uppercase;">Floor:</span>
+              <select id="indoor-floor-select" class="form-select" onchange="FloorPlanViewer.loadFloor(parseInt(this.value, 10))" style="font-size:12px; padding:4px 8px; height:32px; background:#1e293b; color:#fff; border:1px solid #334155;">
+                <option value="2">Floor 2 (Second Floor)</option>
+                <option value="3">Floor 3 (Third Floor)</option>
+              </select>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:180px;">
+              <span style="font-size:11px; font-weight:800; color:#38bdf8; text-transform:uppercase;">From:</span>
+              <select id="indoor-from-select" class="form-select" style="font-size:12px; padding:4px 8px; height:32px; background:#1e293b; color:#fff; border:1px solid #334155;"></select>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex:1; min-width:180px;">
+              <span style="font-size:11px; font-weight:800; color:#f87171; text-transform:uppercase;">To:</span>
+              <select id="indoor-to-select" class="form-select" style="font-size:12px; padding:4px 8px; height:32px; background:#1e293b; color:#fff; border:1px solid #334155;"></select>
+            </div>
+            <button id="btn-calc-indoor-route" class="btn btn-teal btn-sm" onclick="App.calculateIndoorRoute()" style="font-weight:700;">
+              <span>🚶</span>
+              <span>Find Indoor Route</span>
+            </button>
+            <button class="btn btn-secondary btn-sm" onclick="App.clearIndoorRoute()" title="Clear Indoor Route" style="padding:4px 8px;">✕</button>
+          </div>
+
+          <!-- Active Indoor Route Floating Drawer -->
+          <div id="indoor-route-summary-panel" style="display:none; position:absolute; bottom:12px; left:12px; right:12px; max-width:480px; margin:auto; background:rgba(15, 23, 42, 0.95); backdrop-filter:blur(10px); border:1px solid #0284c7; border-radius:12px; padding:12px 16px; color:#fff; z-index:25; box-shadow:0 8px 30px rgba(0,0,0,0.5);">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <div style="font-weight:800; font-size:14px; color:#38bdf8; display:flex; align-items:center; gap:6px;">
+                <span>🧭</span>
+                <span id="indoor-route-title">Indoor Directions</span>
+              </div>
+              <button onclick="App.clearIndoorRoute()" style="background:none; border:none; color:#94a3b8; font-size:16px; cursor:pointer;">✕</button>
+            </div>
+            <div style="display:flex; gap:16px; font-size:12px; color:#cbd5e1; margin-bottom:8px;">
+              <div><strong>Distance:</strong> <span id="indoor-dist-val">-- m</span></div>
+              <div><strong>Walk:</strong> <span id="indoor-time-val">-- min</span></div>
+              <div><strong>Turns:</strong> <span id="indoor-turns-val">--</span></div>
+            </div>
+            <div id="indoor-cross-floor-action" style="display:none; margin-bottom:8px;">
+              <button id="btn-continue-cross-floor" class="btn btn-primary btn-sm btn-block" onclick="App.continueCrossFloor()" style="font-weight:700;">
+                Continue on Floor 3 ➔
+              </button>
+            </div>
+            <ul id="indoor-steps-list" style="list-style:none; padding:0; margin:0; max-height:140px; overflow-y:auto; font-size:12px; color:#e2e8f0;"></ul>
+          </div>
+
+          <div id="floorplan-viewport" class="floorplan-viewport">
+            <div id="floorplan-stage" class="floorplan-stage">
+              <img id="floorplan-img" src="/assets/floor2.jpeg" alt="Floor Plan" class="floorplan-image">
+              <svg id="floorplan-svg-corridors" viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:3;"></svg>
+              <svg id="floorplan-svg-route" viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4;"></svg>
+              <div id="floorplan-pins-layer"></div>
+            </div>
+          </div>
+
+          <!-- Room Inspector Floating Card -->
+          <div id="room-inspector-card" class="room-inspector-card">
+            <div class="room-inspector-header">
+              <div>
+                <span class="room-inspector-num" id="insp-room-num">Room 203</span>
+                <h4 class="room-inspector-title" id="insp-room-title">Chemistry Lab</h4>
+              </div>
+              <button class="room-inspector-close" onclick="FloorPlanViewer.closeRoomInspector()">✕</button>
+            </div>
+
+            <div class="room-info-grid">
+              <div class="room-info-item">
+                <div class="room-info-label">Department</div>
+                <div class="room-info-value" id="insp-room-dept">Basic Sciences</div>
+              </div>
+              <div class="room-info-item">
+                <div class="room-info-label">Room Area</div>
+                <div class="room-info-value" id="insp-room-area">82.50 SQ. M.</div>
+              </div>
+              <div class="room-info-item">
+                <div class="room-info-label">Staircase</div>
+                <div class="room-info-value" id="insp-room-stairs">Left Lobby Stairs</div>
+              </div>
+              <div class="room-info-item">
+                <div class="room-info-label">Elevator / Lift</div>
+                <div class="room-info-value" id="insp-room-lift">Left Lift</div>
+              </div>
+            </div>
+
+            <div class="room-directions-box">
+              <strong>Indoor Directions:</strong>
+              <div id="insp-room-directions" style="margin-top:2px;">Follow passage towards western wing.</div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:6px; margin-top:8px;">
+              <button class="btn btn-teal btn-sm btn-block" onclick="App.setIndoorDestination(FloorPlanViewer.selectedRoom.id)">
+                🧭 Set as Indoor Destination (To)
+              </button>
+              <button class="btn btn-navy btn-sm btn-block" onclick="App.setIndoorOrigin(FloorPlanViewer.selectedRoom.id)">
+                📍 Set as Indoor Start (From)
+              </button>
+              <button class="btn btn-primary btn-sm btn-block" onclick="App.openDirectionsTo(FloorPlanViewer.selectedRoom.id)">
+                🚶 Navigate from Campus Gate / Road
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Mobile Bottom Navigation Bar (front design.webp match) -->
+    <nav class="mobile-bottom-nav">
+      <div class="mobile-nav-items">
+        <button class="mobile-nav-item active" data-nav="map">
+          <span>🗺️</span>
+          <span>Map</span>
+        </button>
+        <button class="mobile-nav-item" data-nav="directions">
+          <span>🧭</span>
+          <span>Directions</span>
+        </button>
+        <button class="mobile-nav-item" data-nav="floors">
+          <span>🏢</span>
+          <span>Floors</span>
+        </button>
+        <button class="mobile-nav-item" data-nav="profile">
+          <span>👤</span>
+          <span>Account</span>
+        </button>
+      </div>
+    </nav>
+  </main>
+
+
+  <!-- ========================================================
+       PAGE VIEW 3: LOGIN (/login)
+       ======================================================== -->
+  <main id="view-login" class="page-view">
+    <div class="auth-container">
+      <div class="auth-card">
+        
+        <div class="auth-header">
+          <img src="/assets/logo.jpeg" alt="AMBIT Logo" class="auth-header-logo">
+          <h2>AMBIT Campus Sign In</h2>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:4px;">
+            Access campus navigation and administrative controls
+          </p>
+        </div>
+
+        <!-- Auth Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab-btn active" data-tab="login">Sign In</button>
+          <button class="auth-tab-btn" data-tab="register">New Account</button>
+          <button class="auth-tab-btn" data-tab="forgot">Reset Password</button>
+        </div>
+
+        <!-- SIGN IN FORM -->
+        <div id="auth-pane-login" class="auth-form-pane">
+          <div id="auth-alert-login" class="auth-alert-box alert" style="display:none;"></div>
+          <form id="form-login">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address</label>
+              <input type="email" id="login-email" class="form-input" placeholder="admin@ambit.edu.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input type="password" id="login-password" class="form-input" placeholder="••••••••" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+          </form>
+
+          <div style="margin-top:1.25rem; text-align:center;">
+            <a href="/campus" class="btn btn-secondary btn-sm btn-block" data-link>Continue as Guest (No Login Required)</a>
+          </div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <div id="auth-pane-register" class="auth-form-pane" style="display:none;">
+          <div id="auth-alert-register" class="auth-alert-box alert" style="display:none;"></div>
+          <form id="form-register">
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Full Name</label>
+              <input type="text" id="reg-name" class="form-input" placeholder="e.g. Rohan Patil" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">College / Personal Email</label>
+              <input type="email" id="reg-email" class="form-input" placeholder="rohan@ambit.edu.in" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-dept">Department / Role</label>
+              <select id="reg-dept" class="form-select">
+                <option value="Computer Science & Engineering">Computer Science & Engineering</option>
+                <option value="Artificial Intelligence & ML">Artificial Intelligence & ML</option>
+                <option value="Electronics & Communication">Electronics & Communication</option>
+                <option value="MCA">Master of Computer Applications (MCA)</option>
+                <option value="Faculty / Staff">Faculty / Staff</option>
+                <option value="Visitor">Campus Visitor</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password (min 6 chars)</label>
+              <input type="password" id="reg-password" class="form-input" placeholder="••••••••" minlength="6" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          </form>
+        </div>
+
+        <!-- FORGOT PASSWORD FORM -->
+        <div id="auth-pane-forgot" class="auth-form-pane" style="display:none;">
+          <div id="auth-alert-forgot" class="auth-alert-box alert" style="display:none;"></div>
+          <form id="form-forgot">
+            <div class="form-group">
+              <label class="form-label" for="forgot-email">Account Email</label>
+              <input type="email" id="forgot-email" class="form-input" placeholder="name@ambit.edu.in" required>
+            </div>
+            <button type="submit" class="btn btn-navy btn-block">Request Reset Code</button>
+          </form>
+
+          <!-- Stage 2: Code verification & new password -->
+          <div id="reset-stage-code" style="display:none; margin-top:1.5rem; padding-top:1.5rem; border-top:1px solid var(--border-color);">
+            <form id="form-reset-action">
+              <div class="form-group">
+                <label class="form-label" for="reset-code">Verification Code</label>
+                <input type="text" id="reset-code" class="form-input" placeholder="6-digit code" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="reset-new-password">New Password</label>
+                <input type="password" id="reset-new-password" class="form-input" placeholder="New secure password" minlength="6" required>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Set New Password</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Role Explanation -->
+        <div class="auth-help-box">
+          <strong>Demo & Admin Roles:</strong><br>
+          • <strong>Admin:</strong> <code>admin@ambit.edu.in</code> / <code>Admin@AMBIT2026!</code><br>
+          • <strong>Student:</strong> <code>student@ambit.edu.in</code> / <code>Student@AMBIT2026!</code><br>
+          • New signups receive the standard User role. Administrator role is securely assigned through the backend CLI (<code>npm run setup-admin</code>).
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ========================================================
+       PAGE VIEW 4: LOGOUT CONFIRMATION (/logout)
+       ======================================================== -->
+  <main id="view-logout" class="page-view">
+    <div style="max-width:480px; margin:4rem auto; padding:0 1rem;">
+      <div style="background:#ffffff; border-radius:var(--radius-lg); padding:2rem; box-shadow:var(--shadow-md); border-top:4px solid var(--ambit-rust-500); text-align:center;">
+        <div style="font-size:3rem; margin-bottom:1rem;">👋</div>
+        <h2 style="font-size:1.5rem; margin-bottom:0.5rem; color:#0f172a;">Sign Out of AMBIT Navigator</h2>
+        <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1.5rem;">
+          Are you sure you want to sign out of your account?
+        </p>
+
+        <div id="logout-user-details" style="background:#f8fafc; border:1px solid var(--border-color); border-radius:8px; padding:12px; margin-bottom:1.5rem; text-align:left; font-size:0.85rem;">
+          <div style="margin-bottom:4px;"><strong>Account:</strong> <span id="logout-display-name">Signed In User</span></div>
+          <div style="margin-bottom:4px;"><strong>Email:</strong> <span id="logout-display-email">user@ambit.edu.in</span></div>
+          <div><strong>Role:</strong> <span id="logout-display-role" class="badge badge-info" style="font-size:0.75rem;">USER</span></div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button id="btn-confirm-logout-page" class="btn btn-danger btn-block" style="padding:12px; font-weight:700;">
+            Sign Out & Return Home
+          </button>
+          <a href="/campus" class="btn btn-secondary btn-block" data-link style="padding:10px;">
+            Cancel & Stay Signed In
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ========================================================
+       PAGE VIEW 5: ADMIN PORTAL (/admin)
+       ======================================================== -->
+  <main id="view-admin" class="page-view">
+    <div style="max-width:1150px; margin:1.5rem auto 3rem auto; padding:0 1rem;">
+      
+      <!-- Admin Top Banner -->
+      <div style="background:#ffffff; border-radius:var(--radius-lg); padding:1.25rem 1.5rem; box-shadow:var(--shadow-md); border-top:4px solid var(--ambit-rust-500); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; margin-bottom:1.5rem;">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <h2 style="font-size:1.4rem;">AMBIT Administrator Portal</h2>
+            <span class="badge" style="background:#0284c7; color:#fff; font-size:0.7rem; padding:2px 8px; border-radius:10px; font-weight:700;">SECURE ADMIN</span>
+          </div>
+          <p style="font-size:0.85rem; color:var(--text-muted); margin-top:2px;">
+            Manage outdoor pins, walkway networks, indoor floor plan room placements, and drafts.
+          </p>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+          <button id="btn-publish-all" class="btn btn-primary btn-sm">
+            <span>🚀</span>
+            <span>Publish All Drafts</span>
+          </button>
+          <a href="/campus" class="btn btn-secondary btn-sm" data-link>View Public Map ➔</a>
+        </div>
+      </div>
+
+      <!-- Admin Navigation Tabs: EXACTLY 3 TABS -->
+      <div style="display:flex; gap:10px; margin-bottom:1.5rem; border-bottom:2px solid var(--border-color); padding-bottom:8px;">
+        <button class="chip-btn admin-tab-btn active" data-panel="locations" style="font-size:0.95rem; font-weight:700; padding:8px 18px;">
+          📍 Locations
+        </button>
+        <button class="chip-btn admin-tab-btn" data-panel="floorplans" style="font-size:0.95rem; font-weight:700; padding:8px 18px;">
+          🏢 Floor Plans
+        </button>
+        <button class="chip-btn admin-tab-btn" data-panel="paths" style="font-size:0.95rem; font-weight:700; padding:8px 18px;">
+          🚶 Walking Paths
+        </button>
+      </div>
+
+      <!-- ========================================================
+           ADMIN TAB 1: LOCATIONS (Outdoor Landmarks & Indoor Rooms)
+           ======================================================== -->
+      <div id="admin-panel-locations" class="admin-view-panel">
+        
+        <div style="background:#fff; border-radius:var(--radius-md); padding:1.5rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm); margin-bottom:1.5rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1.25rem;">
+            <div>
+              <h3 style="margin:0 0 4px 0; font-size:1.2rem;">Campus Locations Directory</h3>
+              <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">
+                Add, preview, edit, pin, and manage outdoor campus facilities and indoor classrooms.
+              </p>
+            </div>
+            
+            <div style="display:flex; gap:8px;">
+              <button class="btn btn-primary" onclick="AdminController.openAddLocationModal()" style="font-weight:700;">
+                <span>+</span>
+                <span>Add Location</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Type filter buttons & Search -->
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1rem; padding-bottom:1rem; border-bottom:1px solid var(--border-color);">
+            <div style="display:flex; gap:6px;">
+              <button class="chip-btn loc-filter-btn active" data-type="all" onclick="AdminController.filterLocations('all')">All Locations (<span id="count-all-locs">0</span>)</button>
+              <button class="chip-btn loc-filter-btn" data-type="outdoor" onclick="AdminController.filterLocations('outdoor')">Outdoor Landmarks (<span id="count-outdoor-locs">0</span>)</button>
+              <button class="chip-btn loc-filter-btn" data-type="indoor" onclick="AdminController.filterLocations('indoor')">Indoor Rooms & Labs (<span id="count-indoor-locs">0</span>)</button>
+            </div>
+
+            <div style="width:260px;">
+              <input type="text" id="admin-loc-search" class="form-input" placeholder="Filter by name, room, or dept..." style="font-size:0.82rem; padding:6px 10px;" oninput="AdminController.handleLocationSearch(this.value)">
+            </div>
+          </div>
+
+          <!-- Unified Locations Table -->
+          <div style="overflow-x:auto;">
+            <table style="width:100%; border-collapse:collapse; font-size:0.85rem; text-align:left;">
+              <thead>
+                <tr style="border-bottom:2px solid var(--border-color); color:var(--text-muted); font-size:0.75rem; text-transform:uppercase;">
+                  <th style="padding:10px 8px;">Location Name</th>
+                  <th style="padding:10px 8px;">Type & Category</th>
+                  <th style="padding:10px 8px;">Level / Floor</th>
+                  <th style="padding:10px 8px;">Coordinates / Placement</th>
+                  <th style="padding:10px 8px;">Linked Entrance / Road</th>
+                  <th style="padding:10px 8px;">Status</th>
+                  <th style="padding:10px 8px; text-align:right;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-locations-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+
+      <!-- ========================================================
+           ADMIN TAB 2: FLOOR PLANS (Floor 2 & Floor 3 Uploads/Preview)
+           ======================================================== -->
+      <div id="admin-panel-floorplans" class="admin-view-panel" style="display:none;">
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(460px, 1fr)); gap:1.5rem; margin-bottom:1.5rem;">
+          
+          <!-- FLOOR 2 CARD -->
+          <div style="background:#fff; border-radius:var(--radius-md); padding:1.5rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+              <div>
+                <span class="badge badge-success" style="font-size:0.75rem;">FLOOR 2 • ACTIVE</span>
+                <h3 style="font-size:1.2rem; margin:6px 0 2px 0;">Second Floor Architectural Blueprint</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">
+                  AMBIT Main Academic Block • 3,040 SQ. M. • 20 Verified Rooms
+                </p>
+              </div>
+              <button class="btn btn-navy btn-sm" onclick="AdminController.previewFloorPlan(2)">
+                🔍 Inspect
+              </button>
+            </div>
+
+            <!-- Floor 2 Image Preview Box -->
+            <div style="position:relative; width:100%; height:240px; background:#0f172a; border-radius:8px; overflow:hidden; border:1px solid #334155; margin-bottom:1rem; display:flex; align-items:center; justify-content:center;">
+              <img id="admin-preview-img-f2" src="/assets/floor2.jpeg" alt="Floor 2 Preview" style="max-width:100%; max-height:100%; object-fit:contain;">
+            </div>
+
+            <!-- Floor 2 Upload / Replace Form -->
+            <form id="form-upload-floor2" style="margin-top:auto; background:#f8fafc; border-radius:8px; padding:12px; border:1px solid var(--border-color);">
+              <label class="form-label" style="font-size:0.82rem; margin-bottom:6px;">Upload / Replace Floor 2 Image (.jpeg, .png, .webp)</label>
+              <div style="display:flex; gap:8px;">
+                <input type="file" id="upload-file-f2" class="form-input" accept="image/*" style="font-size:0.8rem; padding:4px;" required>
+                <button type="submit" class="btn btn-primary btn-sm" style="white-space:nowrap; font-weight:700;">
+                  Upload Floor 2
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- FLOOR 3 CARD -->
+          <div style="background:#fff; border-radius:var(--radius-md); padding:1.5rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm); display:flex; flex-direction:column;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1rem;">
+              <div>
+                <span class="badge badge-success" style="font-size:0.75rem;">FLOOR 3 • ACTIVE</span>
+                <h3 style="font-size:1.2rem; margin:6px 0 2px 0;">Third Floor Architectural Blueprint</h3>
+                <p style="font-size:0.82rem; color:var(--text-muted); margin:0;">
+                  Central Library & MCA Wing • 3,040 SQ. M. • 15 Verified Rooms
+                </p>
+              </div>
+              <button class="btn btn-navy btn-sm" onclick="AdminController.previewFloorPlan(3)">
+                🔍 Inspect
+              </button>
+            </div>
+
+            <!-- Floor 3 Image Preview Box -->
+            <div style="position:relative; width:100%; height:240px; background:#0f172a; border-radius:8px; overflow:hidden; border:1px solid #334155; margin-bottom:1rem; display:flex; align-items:center; justify-content:center;">
+              <img id="admin-preview-img-f3" src="/assets/floor3.jpeg" alt="Floor 3 Preview" style="max-width:100%; max-height:100%; object-fit:contain;">
+            </div>
+
+            <!-- Floor 3 Upload / Replace Form -->
+            <form id="form-upload-floor3" style="margin-top:auto; background:#f8fafc; border-radius:8px; padding:12px; border:1px solid var(--border-color);">
+              <label class="form-label" style="font-size:0.82rem; margin-bottom:6px;">Upload / Replace Floor 3 Image (.jpeg, .png, .webp)</label>
+              <div style="display:flex; gap:8px;">
+                <input type="file" id="upload-file-f3" class="form-input" accept="image/*" style="font-size:0.8rem; padding:4px;" required>
+                <button type="submit" class="btn btn-primary btn-sm" style="white-space:nowrap; font-weight:700;">
+                  Upload Floor 3
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ========================================================
+           ADMIN TAB 3: WALKING PATHS STUDIO (Outdoor, Floor 2, Floor 3)
+           ======================================================== -->
+      <div id="admin-panel-paths" class="admin-view-panel" style="display:none;">
+
+        <!-- Layer Switcher: Outdoor | Floor 2 | Floor 3 -->
+        <div style="background:#fff; border-radius:var(--radius-md); padding:1.25rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm); margin-bottom:1.25rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1rem;">
+            <div>
+              <h3 style="margin:0 0 4px 0;">Interactive Paths Editor</h3>
+              <p style="margin:0; font-size:0.82rem; color:var(--text-muted);">
+                Draw walkable paths directly on each map layer. Route junctions and intersections are automatically detected where paths meet.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="chip-btn path-layer-btn active" data-layer="outdoor" onclick="AdminController.switchPathLayer('outdoor')">
+                🌳 Outdoor Map
+              </button>
+              <button class="chip-btn path-layer-btn" data-layer="floor-2" onclick="AdminController.switchPathLayer('floor-2')">
+                🏢 Floor 2 Blueprint
+              </button>
+              <button class="chip-btn path-layer-btn" data-layer="floor-3" onclick="AdminController.switchPathLayer('floor-3')">
+                🏢 Floor 3 Blueprint
+              </button>
+            </div>
+          </div>
+
+          <!-- Flagged Connections / Disconnected Alerts Panel -->
+          <div id="admin-path-diagnostics-box" style="display:none; background:#fff7ed; border:1px solid #fdba74; border-radius:8px; padding:12px; margin-bottom:1rem; font-size:0.82rem;">
+            <!-- Populated dynamically with flagged connections & confirmation notes -->
+          </div>
+
+          <!-- Drawing Toolbar -->
+          <div style="background:#0f172a; border-radius:8px; padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; color:#fff;">
+            <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+              <button id="btn-start-draw-path" class="btn btn-primary btn-sm" onclick="AdminController.startDrawingPath()">
+                <span>✏️</span>
+                <span>Draw New Path</span>
+              </button>
+              <button id="btn-attach-loc-to-path" class="btn btn-teal btn-sm" onclick="AdminController.openAttachLocationModal()">
+                <span>🔗</span>
+                <span>Attach Location / Doorway</span>
+              </button>
+              <span id="path-draw-instructions" style="font-size:0.8rem; color:#38bdf8; margin-left:4px;">
+                Click "Draw New Path" to trace routes directly on the map.
+              </span>
+            </div>
+
+            <!-- Active Drawing Actions (Hidden until drawing/editing) -->
+            <div id="path-drawing-active-controls" style="display:none; gap:8px; align-items:center; flex-wrap:wrap;">
+              <input type="text" id="new-path-name" class="form-input" placeholder="Path name (e.g. Main Corridor)" style="height:32px; font-size:12px; width:200px; background:#1e293b; color:#fff; border:1px solid #475569;">
+              <button class="btn btn-secondary btn-sm" onclick="AdminController.undoLastPathPoint()" title="Undo last point">↩ Undo Point</button>
+              <button class="btn btn-teal btn-sm" onclick="AdminController.saveCurrentPath()" style="font-weight:700;">💾 Save Path</button>
+              <button class="btn btn-danger btn-sm" onclick="AdminController.cancelPathDrawing()">✕ Cancel</button>
+            </div>
+          </div>
+
+          <!-- Interactive Layer Canvas Box -->
+          <div style="position:relative; width:100%; height:540px; background:#0b1d34; border-radius:var(--radius-sm); border:2px solid #1e293b; overflow:hidden;">
+            <!-- Outdoor Map Container (Leaflet interactive polyline editor) -->
+            <div id="admin-outdoor-path-map" style="width:100%; height:100%; display:block;"></div>
+
+            <!-- Floor 2 / Floor 3 Blueprint Interactive Container -->
+            <div id="admin-indoor-path-editor" style="display:none; position:relative; width:100%; height:100%; overflow:auto; cursor:crosshair; user-select:none;">
+              <div id="admin-indoor-stage" style="position:relative; width:100%; display:inline-block;">
+                <img id="admin-path-floor-img" src="/assets/floor2.jpeg" style="width:100%; display:block;" alt="Floor Plan Path Editor">
+                <svg id="admin-path-svg-overlay" viewBox="0 0 1000 1000" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4;"></svg>
+                <div id="admin-path-pins-layer" style="position:absolute; inset:0; z-index:6; pointer-events:none;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Saved Paths Directory for Active Layer -->
+        <div style="background:#fff; border-radius:var(--radius-md); padding:1.5rem; border:1px solid var(--border-color); box-shadow:var(--shadow-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div>
+              <h3 style="margin:0 0 2px 0;" id="admin-paths-list-title">Outdoor Walking Paths</h3>
+              <p style="margin:0; font-size:0.8rem; color:var(--text-muted);">
+                Click Edit to modify path points directly on the map, or Delete to remove a route segment.
+              </p>
+            </div>
+            <span class="badge badge-info" id="count-layer-paths">0 Paths</span>
+          </div>
+          <div id="admin-paths-list" class="directory-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- MODAL: ATTACH LOCATION / DOORWAY TO PATH -->
+      <div id="modal-attach-location" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center; padding:1rem;">
+        <div style="background:#fff; border-radius:var(--radius-lg); width:100%; max-width:440px; padding:1.5rem; box-shadow:var(--shadow-lg);">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+            <h3 style="margin:0; font-size:1.15rem;">Attach Location or Doorway to Path</h3>
+            <button style="border:none; background:none; font-size:1.4rem; cursor:pointer;" onclick="AdminController.closeModal('modal-attach-location')">✕</button>
+          </div>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:1rem;">
+            Select the gate, entrance, room, or stair landing below, then click the exact point on the map where it connects to a walkable path.
+          </p>
+          <div class="form-group">
+            <label class="form-label">Select Location / Doorway</label>
+            <select id="attach-location-select" class="form-select"></select>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:1.25rem;">
+            <button class="btn btn-secondary" onclick="AdminController.closeModal('modal-attach-location')">Cancel</button>
+            <button class="btn btn-teal" onclick="AdminController.confirmAttachLocationPick()" style="font-weight:700;">Click Map to Place & Connect ➔</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================================================
+         MODAL 1: ADD / EDIT LOCATION (Short Form, NO Magnitude)
+         ======================================================== -->
+    <div id="modal-location" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center; padding:1rem;">
+      <div style="background:#fff; border-radius:var(--radius-lg); width:100%; max-width:540px; padding:1.5rem; max-height:90vh; overflow-y:auto; box-shadow:var(--shadow-lg);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+          <h3 id="loc-modal-title" style="margin:0; font-size:1.25rem;">Add New Location</h3>
+          <button style="border:none; background:none; font-size:1.4rem; cursor:pointer;" onclick="AdminController.closeModal('modal-location')">✕</button>
+        </div>
+
+        <form id="form-location-save">
+          <input type="hidden" id="loc-id">
+          <input type="hidden" id="loc-lat">
+          <input type="hidden" id="loc-lng">
+          <input type="hidden" id="loc-indoor-coordx">
+          <input type="hidden" id="loc-indoor-coordy">
+          
+          <!-- Location Name -->
+          <div class="form-group">
+            <label class="form-label">Location Name *</label>
+            <input type="text" id="loc-name" class="form-input" placeholder="e.g. Front Entrance, Gate 1, Chemistry Lab, Principal Cabin" required>
+          </div>
+
+          <!-- Location Kind: Outdoor vs Indoor -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:1rem;">
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Location Type *</label>
+              <select id="loc-type-kind" class="form-select" onchange="AdminController.onLocationKindChange(this.value)">
+                <option value="outdoor">Outdoor Location / Landmark</option>
+                <option value="indoor">Indoor Room / Laboratory</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label class="form-label">Category *</label>
+              <select id="loc-category" class="form-select">
+                <option value="gate">Campus Gate</option>
+                <option value="entrance">Building Entrance</option>
+                <option value="lobby">Lobby</option>
+                <option value="classroom">Classroom</option>
+                <option value="lab">Laboratory</option>
+                <option value="research">Research Center</option>
+                <option value="library">Library</option>
+                <option value="office">Office</option>
+                <option value="seminar_hall">Seminar Hall</option>
+                <option value="washroom">Washroom</option>
+                <option value="boys_cr">Boys CR</option>
+                <option value="girls_cr">Girls CR</option>
+                <option value="canteen">Canteen</option>
+                <option value="xerox_shop">Xerox Shop</option>
+                <option value="sitting_area">Sitting Area</option>
+                <option value="parking">Parking</option>
+                <option value="stairs">Stairs</option>
+                <option value="lift">Lift</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Optional Description -->
+          <div class="form-group">
+            <label class="form-label">Description (Optional)</label>
+            <textarea id="loc-desc" class="form-input" style="height:60px;" placeholder="Optional details, notes, or opening hours..."></textarea>
+          </div>
+
+          <!-- OUTDOOR SPECIFIC FIELDS (Single Place on Map Button) -->
+          <div id="loc-outdoor-fields" style="background:#f8fafc; border-radius:8px; padding:14px; margin-bottom:1rem; border:1px solid var(--border-color); text-align:center;">
+            <p style="font-size:0.83rem; color:var(--text-muted); margin:0 0 10px 0;">
+              Click below to place or move the pin on the Google / Satellite map. Coordinates will be recorded automatically.
+            </p>
+            <div id="loc-outdoor-coords-indicator" style="font-size:0.82rem; font-weight:600; color:#0f766e; margin-bottom:10px; display:none;">
+              📍 Pin placed on Map
+            </div>
+            <button type="button" class="btn btn-primary btn-block" style="font-weight:700; padding:10px;" onclick="AdminController.pickOutdoorPinFromModal()">
+              📍 Place on Map
+            </button>
+          </div>
+
+          <!-- INDOOR SPECIFIC FIELDS (Building, Floor & Single Place on Map Button) -->
+          <div id="loc-indoor-fields" style="display:none; background:#f0fdfa; border-radius:8px; padding:14px; margin-bottom:1rem; border:1px solid var(--ambit-teal-400);">
+            <div style="font-size:0.85rem; font-weight:700; color:#0f766e; margin-bottom:10px;">Indoor Placement Details:</div>
+            
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:10px;">
+              <div>
+                <label class="form-label" style="font-size:0.75rem;">Building *</label>
+                <select id="loc-indoor-building" class="form-select">
+                  <option value="main-building">AMBIT Main Academic Block</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" style="font-size:0.75rem;">Floor Level *</label>
+                <select id="loc-indoor-floor" class="form-select">
+                  <option value="2">Floor 2</option>
+                  <option value="3">Floor 3</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Single Place on Map Button for Indoor Blueprint -->
+            <div style="margin-bottom:12px; text-align:center;">
+              <div id="loc-indoor-coords-indicator" style="font-size:0.82rem; font-weight:600; color:#0f766e; margin-bottom:6px; display:none;">
+                🎯 Marker placed on Blueprint
+              </div>
+              <button type="button" class="btn btn-teal btn-block" style="font-weight:700; padding:10px;" onclick="AdminController.pickIndoorPinFromModal()">
+                🎯 Place on Map
+              </button>
+            </div>
+
+            <div class="form-group" style="margin-bottom:8px;">
+              <label class="form-label" style="font-size:0.75rem;">Linked Building Entrance</label>
+              <select id="loc-indoor-entrance" class="form-select"></select>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
+              <div>
+                <label class="form-label" style="font-size:0.75rem;">Stairs Guidance</label>
+                <input type="text" id="loc-indoor-stairs" class="form-input" placeholder="e.g. Left Lobby Stairs">
+              </div>
+              <div>
+                <label class="form-label" style="font-size:0.75rem;">Lift Guidance</label>
+                <input type="text" id="loc-indoor-lift" class="form-input" placeholder="e.g. Left Lift">
+              </div>
+            </div>
+
+            <div style="font-size:0.75rem; color:#0f766e; margin-top:6px;">
+              💡 <em>You can save room details before or after placing a pin marker on the blueprint.</em>
+            </div>
+          </div>
+
+          <!-- Status -->
+          <div class="form-group">
+            <label class="form-label">Publication Status</label>
+            <select id="loc-status" class="form-select">
+              <option value="published">Published (Visible to all campus visitors)</option>
+              <option value="draft">Draft (Visible to admins only)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" style="font-weight:700; padding:10px;">
+            Save Location
+          </button>
+        </form>
+      </div>
+    </div>
+
+
+    <!-- ========================================================
+         MODAL 2: DELETE CONFIRMATION WITH DEPENDENCY CHECK
+         ======================================================== -->
+    <div id="modal-delete-location" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:1000; align-items:center; justify-content:center; padding:1rem;">
+      <div style="background:#fff; border-radius:var(--radius-lg); width:100%; max-width:480px; padding:1.5rem; box-shadow:var(--shadow-lg);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+          <h3 style="margin:0; font-size:1.2rem; color:#dc2626; display:flex; align-items:center; gap:6px;">
+            <span>⚠️</span>
+            <span>Confirm Deletion</span>
+          </h3>
+          <button style="border:none; background:none; font-size:1.4rem; cursor:pointer;" onclick="AdminController.closeModal('modal-delete-location')">✕</button>
+        </div>
+
+        <p style="font-size:0.92rem; margin-bottom:1rem; line-height:1.4;">
+          Are you sure you want to delete <strong id="delete-loc-target-name">this location</strong>?
+        </p>
+
+        <!-- Live Dependency Check Results -->
+        <div id="delete-dep-loading" style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.85rem;">
+          Checking for active walking routes and building entrance dependencies...
+        </div>
+
+        <div id="delete-dep-blocked" style="display:none; background:#fef2f2; border:1px solid #f87171; border-radius:8px; padding:12px; margin-bottom:1rem; color:#991b1b; font-size:0.85rem;">
+          <strong style="display:block; margin-bottom:4px;">Cannot Delete - Active Dependencies Found:</strong>
+          <div id="delete-dep-reasons" style="line-height:1.5;"></div>
+          <div style="margin-top:8px; font-weight:600;">
+            Please remove or reassign these linked items first before deleting this location.
+          </div>
+        </div>
+
+        <div id="delete-dep-clear" style="display:none; background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:12px; margin-bottom:1rem; color:#166534; font-size:0.85rem;">
+          ✓ No active walking route or entrance dependencies found. This location can be safely deleted.
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn btn-secondary" onclick="AdminController.closeModal('modal-delete-location')">Cancel</button>
+          <button id="btn-confirm-delete-loc" class="btn btn-danger" onclick="AdminController.executeDeleteLocation()" disabled>
+            Delete Location
+          </button>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- ========================================================
+         MODAL 3: INDOOR ROOM PIN PLACER
+         ======================================================== -->
+    <div id="modal-indoor-pin-placer" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:999; align-items:center; justify-content:center; padding:1rem;">
+      <div style="background:#fff; border-radius:var(--radius-lg); width:100%; max-width:820px; padding:1.5rem; max-height:92vh; overflow-y:auto; box-shadow:var(--shadow-lg);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem; border-bottom:1px solid var(--border-color); padding-bottom:8px;">
+          <div>
+            <h3 style="margin:0; font-size:1.2rem;">Tap Floor Plan to Place Room Marker</h3>
+            <p style="margin:0; font-size:0.82rem; color:var(--text-muted);" id="pin-placer-room-title">Selecting room...</p>
+          </div>
+          <button style="border:none; background:none; font-size:1.4rem; cursor:pointer;" onclick="AdminController.closeModal('modal-indoor-pin-placer')">✕</button>
+        </div>
+
+        <div id="modal-plan-click-box" style="position:relative; width:100%; max-height:550px; overflow:auto; background:#0f172a; border-radius:var(--radius-sm); border:2px dashed #0284c7; cursor:crosshair; user-select:none;">
+          <img id="modal-plan-image" src="/assets/floor2.jpeg" style="width:100%; display:block;" alt="Clickable Floor Plan">
+          <div id="modal-plan-pins-preview" style="position:absolute; inset:0;"></div>
+        </div>
+
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;">
+          <div style="font-size:0.8rem; color:var(--text-muted);">
+            Click anywhere on the architectural blueprint above to update this room's coordinates.
+          </div>
+          <button class="btn btn-secondary btn-sm" onclick="AdminController.closeModal('modal-indoor-pin-placer')">Done</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Leaflet JS for Satellite Fallback -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Application Scripts -->
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/routing.js"></script>
+  <script src="/js/map.js"></script>
+  <script src="/js/floorplan.js"></script>
+  <script src="/js/admin.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
