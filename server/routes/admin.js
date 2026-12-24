@@ -195,7 +195,8 @@ router.post('/landmarks', (req, res) => {
     floorsServed: Array.isArray(floorsServed) ? floorsServed : (category === 'entrance' ? [2, 3] : null),
     displayName: displayName || name.trim(),
     number: number !== undefined && number !== null && number !== '' ? parseInt(number, 10) : null,
-    tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()) : [])
+    tags: Array.isArray(tags) ? tags : (tags ? tags.split(',').map(t => t.trim()) : []),
+    photoUrl: req.body.photoUrl || null
   };
 
   db.landmarks.push(newLandmark);
@@ -211,7 +212,7 @@ router.put('/landmarks/:id', (req, res) => {
     return res.status(404).json({ error: 'Landmark not found.' });
   }
 
-  const fields = ['name', 'category', 'categoryLabel', 'lat', 'lng', 'description', 'accessible', 'status', 'nodeId', 'buildingId', 'buildingName', 'floorsServed', 'displayName', 'number', 'tags'];
+  const fields = ['name', 'category', 'categoryLabel', 'lat', 'lng', 'description', 'accessible', 'status', 'nodeId', 'buildingId', 'buildingName', 'floorsServed', 'displayName', 'number', 'tags', 'photoUrl'];
   fields.forEach(field => {
     if (req.body[field] !== undefined) {
       if (field === 'lat' || field === 'lng') {
@@ -270,6 +271,15 @@ router.get('/rooms', (req, res) => {
   res.json(db.rooms || []);
 });
 
+// Location Photo Upload Endpoint (for Directory cards)
+router.post('/upload-location-photo', upload.single('photo'), (req, res) => {
+  if (!req.file) {
+    return res.status(400).json({ error: 'No image file uploaded.' });
+  }
+  const photoUrl = `/uploads/${req.file.filename}`;
+  res.json({ success: true, photoUrl });
+});
+
 router.post('/rooms', (req, res) => {
   const { roomNumber, name, floor, buildingId, buildingName, preferredEntranceId, areaSqM, department, category, coordX, coordY, stairsInfo, liftInfo, indoorDirections, status } = req.body;
   if (!name || floor === undefined) {
@@ -284,7 +294,7 @@ router.post('/rooms', (req, res) => {
     floor: parseInt(floor, 10),
     buildingId: buildingId || 'main-building',
     buildingName: buildingName || 'AMBIT Main Academic Block',
-    preferredEntranceId: preferredEntranceId || 'lm-entrance-1',
+    preferredEntranceId: preferredEntranceId || null,
     areaSqM: areaSqM ? parseFloat(areaSqM) : null,
     department: (department || '').trim() || 'General',
     category: category || 'classroom',
@@ -293,6 +303,7 @@ router.post('/rooms', (req, res) => {
     stairsInfo: stairsInfo || '',
     liftInfo: liftInfo || '',
     indoorDirections: indoorDirections || '',
+    photoUrl: req.body.photoUrl || null,
     status: status === 'published' ? 'published' : 'draft'
   };
 
@@ -309,7 +320,7 @@ router.put('/rooms/:id', (req, res) => {
     return res.status(404).json({ error: 'Room not found.' });
   }
 
-  const fields = ['roomNumber', 'name', 'floor', 'buildingId', 'buildingName', 'preferredEntranceId', 'areaSqM', 'department', 'category', 'coordX', 'coordY', 'stairsInfo', 'liftInfo', 'indoorDirections', 'status'];
+  const fields = ['roomNumber', 'name', 'floor', 'buildingId', 'buildingName', 'preferredEntranceId', 'areaSqM', 'department', 'category', 'coordX', 'coordY', 'stairsInfo', 'liftInfo', 'indoorDirections', 'photoUrl', 'status'];
   fields.forEach(field => {
     if (req.body[field] !== undefined) {
       if (field === 'floor') {

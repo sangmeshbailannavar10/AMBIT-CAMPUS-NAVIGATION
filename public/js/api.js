@@ -252,6 +252,13 @@ const API = {
     });
   },
 
+  uploadLocationPhoto(formData) {
+    return this.request('/api/admin/upload-location-photo', {
+      method: 'POST',
+      body: formData
+    });
+  },
+
   publishAll() {
     return this.request('/api/admin/publish-all', {
       method: 'POST'

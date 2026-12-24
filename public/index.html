@@ -527,6 +527,9 @@
             </div>
           </div>
 
+          <!-- Stacked Dual-Floor Viewport (Shown for cross-floor routes: Floor 2 <-> Floor 3) -->
+          <div id="floorplan-stacked-viewport" style="display:none; flex:1; width:100%; height:100%; overflow-y:auto; background:#09101d; padding:14px; flex-direction:column; gap:14px;"></div>
+
           <!-- Room Inspector Floating Card -->
           <div id="room-inspector-card" class="room-inspector-card">
             <div class="room-inspector-header">
@@ -1143,11 +1146,6 @@
               </button>
             </div>
 
-            <div class="form-group" style="margin-bottom:8px;">
-              <label class="form-label" style="font-size:0.75rem;">Linked Building Entrance</label>
-              <select id="loc-indoor-entrance" class="form-select"></select>
-            </div>
-
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:8px;">
               <div>
                 <label class="form-label" style="font-size:0.75rem;">Stairs Guidance</label>
@@ -1161,6 +1159,23 @@
 
             <div style="font-size:0.75rem; color:#0f766e; margin-top:6px;">
               💡 <em>You can save room details before or after placing a pin marker on the blueprint.</em>
+            </div>
+          </div>
+
+          <!-- Optional Location Photo -->
+          <div class="form-group" style="background:#f8fafc; border:1px solid var(--border-color); border-radius:8px; padding:12px;">
+            <label class="form-label" style="margin-bottom:6px;">Location Photo (Optional)</label>
+            <input type="hidden" id="loc-photo-url" value="">
+            <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+              <div id="loc-photo-preview-wrap" style="display:none; position:relative; width:72px; height:72px; border-radius:8px; overflow:hidden; border:1px solid var(--border-color); flex-shrink:0;">
+                <img id="loc-photo-preview" src="" alt="Preview" style="width:100%; height:100%; object-fit:cover; display:block;">
+              </div>
+              <div style="flex:1; min-width:160px; display:flex; flex-direction:column; gap:6px;">
+                <input type="file" id="loc-photo-file" accept="image/*" style="font-size:0.8rem;" onchange="AdminController.handleLocationPhotoSelected(this)">
+                <div style="display:flex; gap:6px;">
+                  <button type="button" id="btn-remove-loc-photo" class="btn btn-danger btn-sm" style="display:none; font-size:0.75rem; padding:4px 8px;" onclick="AdminController.removeLocationPhoto()">Remove Photo</button>
+                </div>
+              </div>
             </div>
           </div>
 

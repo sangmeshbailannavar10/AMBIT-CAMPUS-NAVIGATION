@@ -371,45 +371,39 @@ const App = {
     const toSel = document.getElementById('route-to-select');
     if (!fromSel || !toSel) return;
 
-    fromSel.innerHTML = `
-      <option value="my-location">📍 My Location (Live GPS)</option>
-      <optgroup label="Campus Gates">
-    `;
-
     const gates = this.landmarks.filter(l => l.category === 'gate');
-    gates.forEach(g => {
-      fromSel.innerHTML += `<option value="${g.id}">${g.name}</option>`;
-    });
-
-    fromSel.innerHTML += `</optgroup><optgroup label="Facilities & Entrances">`;
     const others = this.landmarks.filter(l => l.category !== 'gate');
-    others.forEach(o => {
-      fromSel.innerHTML += `<option value="${o.id}">${o.name}</option>`;
-    });
-    fromSel.innerHTML += `</optgroup>`;
+    const floor2Rooms = (this.rooms || []).filter(r => r.floor === 2);
+    const floor3Rooms = (this.rooms || []).filter(r => r.floor === 3);
 
-    if (this.rooms && this.rooms.length > 0) {
-      fromSel.innerHTML += `<optgroup label="Indoor Rooms (Start Inside Building)">`;
-      this.rooms.forEach(r => {
-        fromSel.innerHTML += `<option value="${r.id}">${r.roomNumber ? r.roomNumber + ' - ' : ''}${r.name} (Floor ${r.floor})</option>`;
-      });
-      fromSel.innerHTML += `</optgroup>`;
+    fromSel.innerHTML = `<option value="my-location">📍 My Location (Live GPS)</option>`;
+    if (gates.length > 0) {
+      fromSel.innerHTML += `<optgroup label="Campus Gates">${gates.map(g => `<option value="${g.id}">${g.name}</option>`).join('')}</optgroup>`;
+    }
+    if (others.length > 0) {
+      fromSel.innerHTML += `<optgroup label="Facilities & Entrances">${others.map(o => `<option value="${o.id}">${o.name}</option>`).join('')}</optgroup>`;
+    }
+    if (floor2Rooms.length > 0) {
+      fromSel.innerHTML += `<optgroup label="Floor 2 Rooms">${floor2Rooms.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}</optgroup>`;
+    }
+    if (floor3Rooms.length > 0) {
+      fromSel.innerHTML += `<optgroup label="Floor 3 Rooms">${floor3Rooms.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}</optgroup>`;
     }
 
     // Destination options
     toSel.innerHTML = `<option value="">-- Choose Destination --</option>`;
-    
-    toSel.innerHTML += `<optgroup label="Classrooms, Labs & Offices">`;
-    this.rooms.forEach(r => {
-      toSel.innerHTML += `<option value="${r.id}">${r.roomNumber ? r.roomNumber + ' - ' : ''}${r.name} (Floor ${r.floor})</option>`;
-    });
-    toSel.innerHTML += `</optgroup>`;
-
-    toSel.innerHTML += `<optgroup label="Campus Landmarks & Facilities">`;
-    this.landmarks.forEach(l => {
-      toSel.innerHTML += `<option value="${l.id}">${l.name}</option>`;
-    });
-    toSel.innerHTML += `</optgroup>`;
+    if (gates.length > 0) {
+      toSel.innerHTML += `<optgroup label="Campus Gates">${gates.map(g => `<option value="${g.id}">${g.name}</option>`).join('')}</optgroup>`;
+    }
+    if (others.length > 0) {
+      toSel.innerHTML += `<optgroup label="Facilities & Entrances">${others.map(o => `<option value="${o.id}">${o.name}</option>`).join('')}</optgroup>`;
+    }
+    if (floor2Rooms.length > 0) {
+      toSel.innerHTML += `<optgroup label="Floor 2 Rooms">${floor2Rooms.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}</optgroup>`;
+    }
+    if (floor3Rooms.length > 0) {
+      toSel.innerHTML += `<optgroup label="Floor 3 Rooms">${floor3Rooms.map(r => `<option value="${r.id}">${r.name}</option>`).join('')}</optgroup>`;
+    }
   },
 
   openDirectionsTo(targetId) {
@@ -464,25 +458,20 @@ const App = {
         this.activeRouteStage = 'outdoor';
         this.showCanvasLayer('outdoor');
         CampusMap.drawRoute(result.pathCoordinates);
-      } else if (result.mode === 'indoor-only') {
+      } else if (result.mode === 'indoor-only' || result.mode === 'indoor-to-outdoor') {
         const startFloor = result.indoorSegment.fromFloor || 2;
         this.activeRouteStage = startFloor === 2 ? 'floor-2' : 'floor-3';
         this.showCanvasLayer('floorplan');
         FloorPlanViewer.activeRoute = result.indoorSegment;
-        FloorPlanViewer.loadFloor(startFloor);
-        const coords = result.indoorSegment.coordinatesByFloor[startFloor];
-        if (coords && coords.length >= 2) {
-          setTimeout(() => FloorPlanViewer.drawIndoorRoute(coords), 150);
-        }
-      } else if (result.mode === 'indoor-to-outdoor') {
-        const startFloor = result.indoorSegment.fromFloor || 2;
-        this.activeRouteStage = startFloor === 2 ? 'floor-2' : 'floor-3';
-        this.showCanvasLayer('floorplan');
-        FloorPlanViewer.activeRoute = result.indoorSegment;
-        FloorPlanViewer.loadFloor(startFloor);
-        const coords = result.indoorSegment.coordinatesByFloor[startFloor];
-        if (coords && coords.length >= 2) {
-          setTimeout(() => FloorPlanViewer.drawIndoorRoute(coords), 150);
+        if (result.indoorSegment.crossFloor) {
+          FloorPlanViewer.renderStackedCrossFloor(result.indoorSegment);
+        } else {
+          FloorPlanViewer.hideStackedCrossFloor();
+          FloorPlanViewer.loadFloor(startFloor);
+          const coords = result.indoorSegment.coordinatesByFloor[startFloor];
+          if (coords && coords.length >= 2) {
+            setTimeout(() => FloorPlanViewer.drawIndoorRoute(coords), 150);
+          }
         }
       } else if (result.mode === 'outdoor-to-indoor') {
         // Show outdoor segment first!
@@ -536,27 +525,31 @@ const App = {
   confirmEntranceArrival(autoDetected = false) {
     if (!this.activeRouteData || this.activeRouteData.mode !== 'outdoor-to-indoor') return;
     const inSeg = this.activeRouteData.indoorSegment;
-    const destFloor = (this.activeRouteData.indoorGuidance && this.activeRouteData.indoorGuidance.floor) || (inSeg && inSeg.toFloor) || 2;
-    this.activeRouteStage = destFloor === 3 ? 'floor-3' : 'floor-2';
+    this.activeRouteStage = 'floor-2';
 
     this.showCanvasLayer('floorplan');
     FloorPlanViewer.activeRoute = inSeg;
-    FloorPlanViewer.loadFloor(destFloor);
-
-    const coords = inSeg && inSeg.coordinatesByFloor ? inSeg.coordinatesByFloor[destFloor] : null;
-    if (coords && coords.length >= 2) {
-      setTimeout(() => FloorPlanViewer.drawIndoorRoute(coords), 200);
+    if (inSeg && inSeg.crossFloor) {
+      FloorPlanViewer.renderStackedCrossFloor(inSeg);
+    } else {
+      FloorPlanViewer.hideStackedCrossFloor();
+      FloorPlanViewer.loadFloor(2);
+      const coords = inSeg && inSeg.coordinatesByFloor ? inSeg.coordinatesByFloor[2] : null;
+      if (coords && coords.length >= 2) {
+        setTimeout(() => FloorPlanViewer.drawIndoorRoute(coords), 200);
+      }
     }
 
     this.renderRouteResult(this.activeRouteData);
     this.showActiveNavBanner(this.activeRouteData);
 
     const entName = this.activeRouteData.chosenEntrance ? this.activeRouteData.chosenEntrance.name : 'Entrance';
-    const transitionNote = destFloor === 3 ? ' (take stairs/lift to Floor 3)' : '';
+    const isFloor3Dest = Boolean(inSeg && (inSeg.crossFloor || inSeg.toFloor === 3));
+    const transitionNote = isFloor3Dest ? ' Follow the path to the stairs, then confirm arrival on Floor 3.' : '';
     this.showToast(
       autoDetected
-        ? `GPS detected arrival at ${entName}. Switched to Floor ${destFloor}${transitionNote}.`
-        : `Confirmed arrival at ${entName}. Showing Floor ${destFloor} route${transitionNote}.`,
+        ? `GPS detected arrival at ${entName}. Switched to Floor 2.${transitionNote}`
+        : `Confirmed arrival at ${entName}. Showing Floor 2 route.${transitionNote}`,
       'success'
     );
   },
@@ -736,6 +729,17 @@ const App = {
         stepsList.appendChild(compNote);
       }
 
+      // Show staircase comparison summary if cross-floor staircases were compared
+      if (res.comparedStaircases && res.comparedStaircases.length > 0 && res.selectedStaircase) {
+        const stairNote = document.createElement('li');
+        stairNote.style.cssText = 'background:rgba(20, 184, 166, 0.12); border:1px solid #14b8a6; border-radius:8px; padding:8px 10px; margin-bottom:10px; font-size:11px; color:#ccfbf1; list-style:none;';
+        stairNote.innerHTML = `
+          <div style="font-weight:800; color:#2dd4bf; margin-bottom:2px;">🪜 Shortest Staircase Selected: ${res.selectedStaircase.name} (~${res.selectedStaircase.totalMeters}m)</div>
+          <div>${res.comparedStaircases.map(s => `${s.name}: ~<strong>${s.totalMeters}m</strong>`).join(' • ')}</div>
+        `;
+        stepsList.appendChild(stairNote);
+      }
+
       res.steps.forEach((step, idx) => {
         const isCurrentStage = (
           (this.activeRouteStage === 'outdoor' && (!step.layer || step.layer === 'outdoor')) ||
@@ -749,11 +753,14 @@ const App = {
           li.style.borderRadius = '6px';
           li.style.padding = '6px';
         }
+        const distText = step.distance > 0
+          ? `<div class="step-distance">${step.layer && step.layer !== 'outdoor' ? '~' : ''}${step.distance} m ${step.layer && step.layer !== 'outdoor' ? '(approx.)' : ''}</div>`
+          : '';
         li.innerHTML = `
           <div class="step-number">${idx + 1}</div>
           <div class="step-text">
             <div>${step.instruction}</div>
-            <div class="step-distance">${step.layer && step.layer !== 'outdoor' ? '~' : ''}${step.distance} meters ${step.layer && step.layer !== 'outdoor' ? '(est.)' : ''}</div>
+            ${distText}
           </div>
         `;
         stepsList.appendChild(li);
@@ -771,7 +778,7 @@ const App = {
         if (res.mode === 'outdoor-to-indoor' && this.activeRouteStage === 'outdoor') {
           stageActionBtn = `
             <button class="btn btn-teal btn-sm btn-block" onclick="App.confirmEntranceArrival(false)" style="box-shadow:0 2px 6px rgba(20, 184, 166, 0.4); font-weight:800; margin-bottom:6px;">
-              🚶 I'm at the Entrance (${g.entranceName}) ➔ Open Floor ${g.floor}
+              🚶 I'm at the Entrance (${g.entranceName}) ➔ Switch to Floor 2
             </button>
           `;
         } else if (res.mode === 'indoor-to-outdoor' && this.activeRouteStage !== 'outdoor') {
@@ -840,7 +847,7 @@ const App = {
         <li style="padding:10px 0; list-style:none;">
           <div style="background:rgba(239, 68, 68, 0.2); border:1px solid #ef4444; border-radius:8px; padding:12px; margin-bottom:12px; text-align:center;">
             <div style="font-size:22px; margin-bottom:4px;">⚠️</div>
-            <h4 style="color:#ffffff; margin:0 0 4px 0; font-size:1.05rem;">No walkable route found.</h4>
+            <h4 style="color:#ffffff; margin:0 0 4px 0; font-size:1.05rem;">No walking route available.</h4>
             <p style="font-size:12px; color:#cbd5e1; margin:0;">
               This location is currently disconnected from the mapped walkway network. Flagged for review in the Admin Portal.
             </p>
@@ -1358,11 +1365,17 @@ const App = {
     filteredLandmarks.forEach(lm => {
       const div = document.createElement('div');
       div.className = 'directory-item';
+      const thumbHtml = lm.photoUrl
+        ? `<img src="${lm.photoUrl}" alt="${lm.name}" style="width:48px; height:48px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid #cbd5e1;">`
+        : '';
       div.innerHTML = `
-        <div class="dir-item-left">
-          <span class="dir-badge ${lm.category}">${lm.categoryLabel || lm.category}</span>
-          <div class="dir-item-title">${lm.name}</div>
-          <div class="dir-item-sub">${lm.description || 'AMBIT Campus Belagavi'}</div>
+        <div class="dir-item-left" style="display:flex; align-items:center; gap:10px; min-width:0;">
+          ${thumbHtml}
+          <div style="min-width:0;">
+            <span class="dir-badge ${lm.category}">${lm.categoryLabel || lm.category}</span>
+            <div class="dir-item-title">${lm.name}</div>
+            <div class="dir-item-sub">${lm.description || 'AMBIT Campus Belagavi'}</div>
+          </div>
         </div>
         <div class="dir-item-action">
           <button class="btn btn-primary btn-sm" onclick="App.openDirectionsTo('${lm.id}')">
@@ -1383,11 +1396,18 @@ const App = {
     filteredRooms.forEach(rm => {
       const div = document.createElement('div');
       div.className = 'directory-item';
+      const thumbHtml = rm.photoUrl
+        ? `<img src="${rm.photoUrl}" alt="${rm.name}" style="width:48px; height:48px; border-radius:8px; object-fit:cover; flex-shrink:0; border:1px solid #cbd5e1;">`
+        : '';
+      const subText = [rm.department && rm.department !== 'General' ? rm.department : '', rm.areaSqM ? `${rm.areaSqM} SQ. M.` : ''].filter(Boolean).join(' • ') || `Floor ${rm.floor}`;
       div.innerHTML = `
-        <div class="dir-item-left">
-          <span class="dir-badge classroom">Floor ${rm.floor}</span>
-          <div class="dir-item-title">${rm.roomNumber} - ${rm.name}</div>
-          <div class="dir-item-sub">${rm.department} • ${rm.areaSqM ? rm.areaSqM + ' SQ. M.' : ''}</div>
+        <div class="dir-item-left" style="display:flex; align-items:center; gap:10px; min-width:0;">
+          ${thumbHtml}
+          <div style="min-width:0;">
+            <span class="dir-badge classroom">Floor ${rm.floor}</span>
+            <div class="dir-item-title">${rm.name}</div>
+            <div class="dir-item-sub">${subText}</div>
+          </div>
         </div>
         <div class="dir-item-action">
           <button class="btn btn-teal btn-sm" onclick="App.transitionToFloorPlan(${rm.floor}, '${rm.id}')">

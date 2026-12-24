@@ -232,17 +232,16 @@ const AdminController = {
     // Indoor Rooms
     if (this.currentLocationFilter === 'all' || this.currentLocationFilter === 'indoor') {
       this.rooms.forEach(rm => {
-        const entrance = this.landmarks.find(l => l.id === rm.preferredEntranceId);
         rows.push({
           id: rm.id,
           kind: 'indoor',
-          name: `${rm.roomNumber} - ${rm.name}`,
+          name: rm.roomNumber ? `${rm.roomNumber} - ${rm.name}` : rm.name,
           category: rm.category || 'Classroom',
           categoryType: 'classroom',
           floorLabel: `Floor ${rm.floor}`,
           placement: rm.coordX !== null && rm.coordY !== null ? `${rm.coordX}%, ${rm.coordY}%` : 'Unplaced Pin',
           hasPlacement: Boolean(rm.coordX !== null && rm.coordY !== null),
-          linked: entrance ? entrance.name : 'Entrance 1',
+          linked: 'Auto-Routed (All Entrances)',
           status: rm.status || 'published',
           raw: rm
         });
@@ -331,10 +330,52 @@ const AdminController = {
   },
 
   // ------------------- ADD & EDIT LOCATION MODAL -------------------
+  setLocationPhotoPreview(photoUrl) {
+    const urlInput = document.getElementById('loc-photo-url');
+    const wrap = document.getElementById('loc-photo-preview-wrap');
+    const img = document.getElementById('loc-photo-preview');
+    const removeBtn = document.getElementById('btn-remove-loc-photo');
+    if (urlInput) urlInput.value = photoUrl || '';
+    if (photoUrl) {
+      if (img) img.src = photoUrl;
+      if (wrap) wrap.style.display = 'block';
+      if (removeBtn) removeBtn.style.display = 'inline-flex';
+    } else {
+      if (img) img.src = '';
+      if (wrap) wrap.style.display = 'none';
+      if (removeBtn) removeBtn.style.display = 'none';
+    }
+  },
+
+  async handleLocationPhotoSelected(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    try {
+      const formData = new FormData();
+      formData.append('photo', file);
+      window.showAppToast('Uploading location photo...', 'info');
+      const res = await API.uploadLocationPhoto(formData);
+      if (res && res.photoUrl) {
+        this.setLocationPhotoPreview(res.photoUrl);
+        window.showAppToast('Photo uploaded! Click Save Location to persist.', 'success');
+      }
+    } catch (err) {
+      window.showAppToast(err.message || 'Photo upload failed.', 'danger');
+    }
+  },
+
+  removeLocationPhoto() {
+    this.setLocationPhotoPreview('');
+    const fileInput = document.getElementById('loc-photo-file');
+    if (fileInput) fileInput.value = '';
+    window.showAppToast('Photo removed. Click Save Location to confirm.', 'info');
+  },
+
   openAddLocationModal() {
     document.getElementById('loc-modal-title').textContent = 'Add New Campus Location';
     document.getElementById('loc-id').value = '';
     document.getElementById('form-location-save').reset();
+    this.setLocationPhotoPreview('');
     document.getElementById('loc-type-kind').value = 'outdoor';
     this.onLocationKindChange('outdoor');
     this.openModal('modal-location');
@@ -344,6 +385,8 @@ const AdminController = {
     document.getElementById('loc-modal-title').textContent = 'Edit Campus Location';
     document.getElementById('loc-id').value = id;
     document.getElementById('loc-type-kind').value = kind;
+    const fileInput = document.getElementById('loc-photo-file');
+    if (fileInput) fileInput.value = '';
     this.onLocationKindChange(kind);
 
     if (kind === 'outdoor') {
@@ -355,6 +398,7 @@ const AdminController = {
         document.getElementById('loc-lat').value = lm.lat || '';
         document.getElementById('loc-lng').value = lm.lng || '';
         document.getElementById('loc-status').value = lm.status || 'published';
+        this.setLocationPhotoPreview(lm.photoUrl || '');
       }
     } else {
       const rm = this.rooms.find(r => r.id === id);
@@ -363,10 +407,10 @@ const AdminController = {
         document.getElementById('loc-category').value = rm.category || 'classroom';
         document.getElementById('loc-desc').value = rm.indoorDirections || '';
         document.getElementById('loc-indoor-floor').value = rm.floor;
-        document.getElementById('loc-indoor-entrance').value = rm.preferredEntranceId || '';
         document.getElementById('loc-indoor-stairs').value = rm.stairsInfo || '';
         document.getElementById('loc-indoor-lift').value = rm.liftInfo || '';
         document.getElementById('loc-status').value = rm.status || 'published';
+        this.setLocationPhotoPreview(rm.photoUrl || '');
       }
     }
 
@@ -393,6 +437,7 @@ const AdminController = {
     const category = document.getElementById('loc-category').value;
     const description = document.getElementById('loc-desc').value.trim();
     const status = document.getElementById('loc-status').value;
+    const photoUrl = (document.getElementById('loc-photo-url')?.value || '').trim() || null;
 
     if (!name) {
       window.showAppToast('Location name is required.', 'warning');
@@ -411,6 +456,7 @@ const AdminController = {
           lat: latVal ? parseFloat(latVal) : null,
           lng: lngVal ? parseFloat(lngVal) : null,
           status,
+          photoUrl,
           buildingId: category === 'entrance' ? 'main-building' : null,
           buildingName: category === 'entrance' ? 'AMBIT Main Academic Block' : null
         };
@@ -419,7 +465,6 @@ const AdminController = {
       } else {
         const floor = document.getElementById('loc-indoor-floor').value;
         const existingRoom = id ? this.rooms.find(r => r.id === id) : null;
-        const preferredEntranceId = document.getElementById('loc-indoor-entrance').value || '';
         const stairsInfo = document.getElementById('loc-indoor-stairs').value.trim();
         const liftInfo = document.getElementById('loc-indoor-lift').value.trim();
         const coordXVal = document.getElementById('loc-indoor-coordx').value;
@@ -433,12 +478,12 @@ const AdminController = {
           buildingId: 'main-building',
           buildingName: 'AMBIT Main Academic Block',
           department: existingRoom ? (existingRoom.department || 'General') : 'General',
-          preferredEntranceId,
           stairsInfo,
           liftInfo,
           indoorDirections: description,
           coordX: coordXVal ? parseFloat(coordXVal) : null,
           coordY: coordYVal ? parseFloat(coordYVal) : null,
+          photoUrl,
           status
         };
         await API.saveRoom(payload, id || null);
@@ -482,7 +527,6 @@ const AdminController = {
       category: document.getElementById('loc-category').value,
       description: document.getElementById('loc-desc').value.trim(),
       floor,
-      entrance: document.getElementById('loc-indoor-entrance').value,
       stairs: document.getElementById('loc-indoor-stairs').value.trim(),
       lift: document.getElementById('loc-indoor-lift').value.trim(),
       status: document.getElementById('loc-status').value
@@ -524,7 +568,6 @@ const AdminController = {
         if (this.pendingLocationForm.category) document.getElementById('loc-category').value = this.pendingLocationForm.category;
         if (this.pendingLocationForm.description) document.getElementById('loc-desc').value = this.pendingLocationForm.description;
         document.getElementById('loc-indoor-floor').value = floor;
-        if (this.pendingLocationForm.entrance) document.getElementById('loc-indoor-entrance').value = this.pendingLocationForm.entrance;
         if (this.pendingLocationForm.stairs) document.getElementById('loc-indoor-stairs').value = this.pendingLocationForm.stairs;
         if (this.pendingLocationForm.lift) document.getElementById('loc-indoor-lift').value = this.pendingLocationForm.lift;
         if (this.pendingLocationForm.status) document.getElementById('loc-status').value = this.pendingLocationForm.status;

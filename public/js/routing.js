@@ -35,6 +35,14 @@ const CampusRouter = {
     return dirs[index];
   },
 
+  relativeTurn(prevAngle, nextAngle) {
+    const diff = ((nextAngle - prevAngle + 540) % 360) - 180;
+    if (Math.abs(diff) <= 30) return 'straight';
+    if (diff > 30 && diff <= 145) return 'right';
+    if (diff < -30 && diff >= -145) return 'left';
+    return 'uturn';
+  },
+
   // Find shortest path between two points
   findRoute({ fromId, toId, userLocation, nodes, edges, landmarks, rooms }) {
     if (!fromId || !toId) {
@@ -162,8 +170,7 @@ const CampusRouter = {
     } else {
       destinationRoom = rooms.find(r => r.id === targetNodeId);
       if (destinationRoom) {
-        const entrance = landmarks.find(l => l.id === destinationRoom.preferredEntranceId) ||
-                         landmarks.find(l => l.category === 'entrance');
+        const entrance = landmarks.find(l => l.category === 'entrance');
         if (entrance) {
           destinationEntrance = entrance;
           if (entrance.lat && entrance.lng) toAnchorPoint = [entrance.lat, entrance.lng];
@@ -295,6 +302,7 @@ const CampusRouter = {
       pathCoordinates.push(fromAnchorPoint);
     }
 
+    const rawOutSegs = [];
     for (let i = 0; i < pathNodeIds.length; i++) {
       const node = nodes.find(n => n.id === pathNodeIds[i]);
       if (node) {
@@ -307,23 +315,51 @@ const CampusRouter = {
           const edge = activeEdges.find(e => (e.from === node.id && e.to === nextNode.id) || (e.from === nextNode.id && e.to === node.id));
           const segDist = edge ? edge.distance : Math.round(this.distance(node.lat, node.lng, nextNode.lat, nextNode.lng));
           const brng = this.bearing(node.lat, node.lng, nextNode.lat, nextNode.lng);
-          const dir = this.bearingToDirection(brng);
-
           totalDist += segDist;
-          const isLastSeg = (i === pathNodeIds.length - 2);
-          const targetLabel = toLm ? toLm.name : (destinationEntrance ? destinationEntrance.name : null);
-          const cleanStepText = (isLastSeg && targetLabel)
-            ? `Walk ${dir} to ${targetLabel}`
-            : `Walk ${dir} along the campus path`;
-          steps.push({
-            instruction: cleanStepText,
-            distance: segDist,
-            direction: dir,
-            surface: edge?.surface || 'paved',
-            icon: 'arrow'
-          });
+          rawOutSegs.push({ dist: segDist, brng, surface: edge?.surface || 'paved' });
         }
       }
+    }
+
+    // Build simplified, relative-turn steps (merging consecutive straight segments)
+    let prevBearing = null;
+    let currentWalkStep = null;
+    const flushOutWalkStep = () => {
+      if (!currentWalkStep) return;
+      const d = Math.round(currentWalkStep.distance);
+      currentWalkStep.instruction = currentWalkStep.isFirst
+        ? `Follow the highlighted path for ${d} m`
+        : `Walk straight for ${d} m`;
+      currentWalkStep.distance = d;
+      steps.push(currentWalkStep);
+      currentWalkStep = null;
+    };
+
+    rawOutSegs.forEach((seg, idx) => {
+      if (prevBearing === null) {
+        currentWalkStep = { isFirst: true, distance: seg.dist, surface: seg.surface, icon: 'walk' };
+      } else {
+        const turn = this.relativeTurn(prevBearing, seg.brng);
+        if (turn === 'straight') {
+          if (currentWalkStep) {
+            currentWalkStep.distance += seg.dist;
+          } else {
+            currentWalkStep = { isFirst: false, distance: seg.dist, surface: seg.surface, icon: 'arrow' };
+          }
+        } else {
+          flushOutWalkStep();
+          const turnLabel = turn === 'left' ? 'Turn left' : turn === 'right' ? 'Turn right' : 'Turn around';
+          steps.push({ instruction: turnLabel, distance: 0, isTurn: true, icon: 'turn' });
+          currentWalkStep = { isFirst: false, distance: seg.dist, surface: seg.surface, icon: 'arrow' };
+        }
+      }
+      prevBearing = seg.brng;
+    });
+    flushOutWalkStep();
+
+    const targetLabel = toLm ? toLm.name : (destinationEntrance ? destinationEntrance.name : null);
+    if (targetLabel) {
+      steps.push({ instruction: `Arrive at ${targetLabel}`, distance: 0, icon: 'flag' });
     }
 
     if (toAnchorPoint) {
@@ -594,72 +630,144 @@ const CampusRouter = {
       }
     }
 
-    // Dijkstra Algorithm
-    const distances = {};
-    const previous = {};
-    const edgeUsed = {};
-    const unvisited = new Set();
-
-    for (const node of graphNodes) {
-      distances[node.id] = Infinity;
-      previous[node.id] = null;
-      edgeUsed[node.id] = null;
-      unvisited.add(node.id);
-    }
-
-    if (!distances.hasOwnProperty(startNodeId)) {
-      const err = new Error('Route not yet mapped');
-      err.code = 'NO_INDOOR_ROUTE';
-      err.startName = startName;
-      err.destName = destName;
-      throw err;
-    }
-
-    distances[startNodeId] = 0;
-
-    while (unvisited.size > 0) {
-      let current = null;
-      let smallest = Infinity;
-
-      for (const nId of unvisited) {
-        if (distances[nId] < smallest) {
-          smallest = distances[nId];
-          current = nId;
-        }
+    // Helper: Single-floor Dijkstra (returns { distance, nodeIds, edgesUsed })
+    const runSingleFloorDijkstra = (srcId, dstId, allowedFloor = null) => {
+      const dist = {};
+      const prev = {};
+      const eUsed = {};
+      const unv = new Set();
+      for (const node of graphNodes) {
+        if (allowedFloor !== null && node.floor !== allowedFloor) continue;
+        dist[node.id] = Infinity;
+        prev[node.id] = null;
+        eUsed[node.id] = null;
+        unv.add(node.id);
       }
+      if (!dist.hasOwnProperty(srcId) || !dist.hasOwnProperty(dstId)) return null;
+      dist[srcId] = 0;
 
-      if (current === null || smallest === Infinity) break;
-      if (current === targetNodeId) break;
-
-      unvisited.delete(current);
-
-      const neighbors = adj[current] || [];
-      for (const neighbor of neighbors) {
-        if (unvisited.has(neighbor.node)) {
-          const alt = distances[current] + neighbor.distance;
-          if (alt < distances[neighbor.node]) {
-            distances[neighbor.node] = alt;
-            previous[neighbor.node] = current;
-            edgeUsed[neighbor.node] = neighbor.edge;
+      while (unv.size > 0) {
+        let cur = null;
+        let sm = Infinity;
+        for (const id of unv) {
+          if (dist[id] < sm) { sm = dist[id]; cur = id; }
+        }
+        if (cur === null || sm === Infinity || cur === dstId) break;
+        unv.delete(cur);
+        for (const nb of (adj[cur] || [])) {
+          if (!unv.has(nb.node)) continue;
+          if (allowedFloor !== null && nb.edge && nb.edge.isVertical) continue;
+          const alt = dist[cur] + nb.distance;
+          if (alt < dist[nb.node]) {
+            dist[nb.node] = alt;
+            prev[nb.node] = cur;
+            eUsed[nb.node] = nb.edge;
           }
         }
       }
-    }
 
-    if (distances[targetNodeId] === Infinity) {
-      const err = new Error('Route not yet mapped');
-      err.code = 'NO_INDOOR_ROUTE';
-      err.startName = startName;
-      err.destName = destName;
-      throw err;
-    }
+      if (dist[dstId] === Infinity) return null;
+      const ids = [];
+      let c = dstId;
+      while (c) { ids.unshift(c); c = prev[c]; }
+      return { distance: dist[dstId], nodeIds: ids, edgeUsed: eUsed };
+    };
 
-    // Reconstruct path
-    const pathNodeIds = [];
-    let curr = targetNodeId;
-    while (curr) {
-      pathNodeIds.unshift(curr);
-      curr = previous[curr];
+    let pathNodeIds = [];
+    const edgeUsed = {};
+    let selectedStaircase = null;
+    let comparedStaircases = [];
+
+    if (startFloor === destFloor) {
+      const res = runSingleFloorDijkstra(startNodeId, targetNodeId, startFloor);
+      if (!res) {
+        const err = new Error('No walking route available.');
+        err.code = 'NO_INDOOR_ROUTE';
+        err.startName = startName;
+        err.destName = destName;
+        throw err;
+      }
+      pathNodeIds = res.nodeIds;
+      Object.assign(edgeUsed, res.edgeUsed);
+    } else {
+      // Explicitly compare all 3 staircases: Central Staircase, Left Staircase, Right Staircase
+      const verticalEdges = graphEdges.filter(e => e.isVertical);
+      const stairGroups = [
+        {
+          name: 'Central Staircase',
+          edges: verticalEdges.filter(e => (e.id || '').includes('central'))
+        },
+        {
+          name: 'Left Staircase',
+          edges: verticalEdges.filter(e => (e.id || '').includes('west'))
+        },
+        {
+          name: 'Right Staircase',
+          edges: verticalEdges.filter(e => (e.id || '').includes('east'))
+        }
+      ];
+
+      const stairCandidates = [];
+      for (const grp of stairGroups) {
+        let bestFlight = null;
+        for (const ve of grp.edges) {
+          const nFrom = graphNodes.find(n => n.id === ve.from);
+          const nTo = graphNodes.find(n => n.id === ve.to);
+          if (!nFrom || !nTo) continue;
+          const stairStartNode = nFrom.floor === startFloor ? nFrom : (nTo.floor === startFloor ? nTo : null);
+          const stairDestNode = nFrom.floor === destFloor ? nFrom : (nTo.floor === destFloor ? nTo : null);
+          if (!stairStartNode || !stairDestNode) continue;
+
+          const leg1 = runSingleFloorDijkstra(startNodeId, stairStartNode.id, startFloor);
+          const leg2 = runSingleFloorDijkstra(stairDestNode.id, targetNodeId, destFloor);
+          if (!leg1 || !leg2) continue;
+
+          const totalM = Math.round(leg1.distance + ve.distance + leg2.distance);
+          if (!bestFlight || totalM < bestFlight.totalMeters) {
+            bestFlight = {
+              name: grp.name,
+              stairEdge: ve,
+              stairStartNode,
+              stairDestNode,
+              leg1,
+              leg2,
+              toStairMeters: Math.round(leg1.distance),
+              stairMeters: ve.distance,
+              fromStairMeters: Math.round(leg2.distance),
+              totalMeters: totalM
+            };
+          }
+        }
+        if (bestFlight) stairCandidates.push(bestFlight);
+      }
+
+      if (stairCandidates.length === 0) {
+        const err = new Error('No walking route available.');
+        err.code = 'NO_INDOOR_ROUTE';
+        err.startName = startName;
+        err.destName = destName;
+        throw err;
+      }
+
+      stairCandidates.sort((a, b) => a.totalMeters - b.totalMeters);
+      const bestStair = stairCandidates[0];
+      selectedStaircase = {
+        name: bestStair.name,
+        totalMeters: bestStair.totalMeters,
+        startLanding: { floor: startFloor, x: bestStair.stairStartNode.coordX, y: bestStair.stairStartNode.coordY },
+        destLanding: { floor: destFloor, x: bestStair.stairDestNode.coordX, y: bestStair.stairDestNode.coordY }
+      };
+      comparedStaircases = stairCandidates.map(c => ({
+        name: c.name,
+        toStairMeters: c.toStairMeters,
+        stairMeters: c.stairMeters,
+        fromStairMeters: c.fromStairMeters,
+        totalMeters: c.totalMeters
+      }));
+
+      pathNodeIds = [...bestStair.leg1.nodeIds, ...bestStair.leg2.nodeIds];
+      Object.assign(edgeUsed, bestStair.leg1.edgeUsed, bestStair.leg2.edgeUsed);
+      edgeUsed[bestStair.stairDestNode.id] = bestStair.stairEdge;
     }
 
     const pathNodesList = pathNodeIds.map(id => graphNodes.find(n => n.id === id)).filter(Boolean);
@@ -672,13 +780,25 @@ const CampusRouter = {
       }
     });
 
-    // Build Turn-by-Turn Steps
+    // Build Simplified Relative Turn-by-Turn Indoor Steps (merge straight runs)
     const steps = [];
     let totalDist = 0;
     let transitionNode = null;
     let crossFloor = false;
+    let prevInAngle = null;
+    let currentInWalk = null;
 
-    // Check if route transitions between different floors
+    const flushInWalk = () => {
+      if (!currentInWalk) return;
+      const d = Math.round(currentInWalk.distance);
+      currentInWalk.instruction = currentInWalk.isFirst
+        ? `Follow the highlighted path for ~${d} m`
+        : `Walk straight for ~${d} m`;
+      currentInWalk.distance = d;
+      steps.push(currentInWalk);
+      currentInWalk = null;
+    };
+
     for (let i = 0; i < pathNodesList.length - 1; i++) {
       const n1 = pathNodesList[i];
       const n2 = pathNodesList[i + 1];
@@ -687,13 +807,16 @@ const CampusRouter = {
       totalDist += dist;
 
       if (n1.floor !== n2.floor) {
+        flushInWalk();
+        prevInAngle = null;
         crossFloor = true;
         transitionNode = n1;
         const isUp = n2.floor > n1.floor;
         const isLift = n1.type === 'lift' || n2.type === 'lift';
+        const stairLabel = selectedStaircase ? selectedStaircase.name : 'stairs';
         const stepInstruction = isLift
           ? `Take the lift ${isUp ? 'up' : 'down'} to Floor ${n2.floor}`
-          : `Take the stairs ${isUp ? 'up' : 'down'} to Floor ${n2.floor}`;
+          : `Take the ${stairLabel} ${isUp ? 'up' : 'down'} to Floor ${n2.floor}`;
         steps.push({
           floor: n1.floor,
           toFloor: n2.floor,
@@ -703,42 +826,39 @@ const CampusRouter = {
           icon: isLift ? '🛗' : '🪜'
         });
       } else {
-        let stepText = 'Continue along the corridor';
+        const dx = (n2.coordX || 0) - (n1.coordX || 0);
+        const dy = (n2.coordY || 0) - (n1.coordY || 0);
+        const segAngle = (Math.hypot(dx, dy) > 0.05) ? (Math.atan2(dy, dx) * 180 / Math.PI) : prevInAngle;
+
         if (n1.type === 'room') {
-          stepText = `Exit ${n1.name} into the corridor`;
-        } else if (n2.type === 'room') {
-          stepText = `Arrive at ${n2.name}`;
-        } else if (n2.type === 'stairs') {
-          stepText = 'Walk to the staircase';
-        } else if (n2.type === 'lift') {
-          stepText = 'Walk to the lift';
-        } else if (n1.type === 'lobby') {
-          stepText = `Walk from ${n1.name} into the corridor`;
-        } else if (i > 0 && pathNodesList[i - 1].floor === n1.floor) {
-          const prev = pathNodesList[i - 1];
-          const v1x = (n1.coordX || 0) - (prev.coordX || 0);
-          const v1y = (n1.coordY || 0) - (prev.coordY || 0);
-          const v2x = (n2.coordX || 0) - (n1.coordX || 0);
-          const v2y = (n2.coordY || 0) - (n1.coordY || 0);
-          const mag1 = Math.hypot(v1x, v1y);
-          const mag2 = Math.hypot(v2x, v2y);
-          if (mag1 > 0.1 && mag2 > 0.1) {
-            const cross = (v1x * v2y - v1y * v2x) / (mag1 * mag2);
-            if (cross > 0.35) stepText = 'Turn right along the corridor';
-            else if (cross < -0.35) stepText = 'Turn left along the corridor';
-            else stepText = 'Go straight along the corridor';
+          flushInWalk();
+          steps.push({ floor: n1.floor, instruction: `Exit ${n1.name}`, distance: 0, isTransition: false, icon: '🚪' });
+          currentInWalk = { floor: n1.floor, isFirst: true, distance: dist, isTransition: false, icon: '🚶' };
+        } else if (prevInAngle !== null && segAngle !== null) {
+          const turn = this.relativeTurn(prevInAngle, segAngle);
+          if (turn === 'straight') {
+            if (currentInWalk) currentInWalk.distance += dist;
+            else currentInWalk = { floor: n1.floor, isFirst: false, distance: dist, isTransition: false, icon: '🚶' };
+          } else {
+            flushInWalk();
+            const turnLabel = turn === 'left' ? 'Turn left' : turn === 'right' ? 'Turn right' : 'Turn around';
+            steps.push({ floor: n1.floor, instruction: turnLabel, distance: 0, isTurn: true, isTransition: false, icon: '↪️' });
+            currentInWalk = { floor: n1.floor, isFirst: false, distance: dist, isTransition: false, icon: '🚶' };
           }
+        } else {
+          currentInWalk = { floor: n1.floor, isFirst: true, distance: dist, isTransition: false, icon: '🚶' };
         }
 
-        steps.push({
-          floor: n1.floor,
-          instruction: stepText,
-          distance: dist,
-          isTransition: false,
-          icon: n2.type === 'room' ? '🏁' : '🚶'
-        });
+        if (segAngle !== null) prevInAngle = segAngle;
+
+        if (n2.type === 'room') {
+          flushInWalk();
+          steps.push({ floor: n2.floor, instruction: `Arrive at ${n2.name}`, distance: 0, isTransition: false, icon: '🏁' });
+          prevInAngle = null;
+        }
       }
     }
+    flushInWalk();
 
     return {
       success: true,
@@ -748,6 +868,8 @@ const CampusRouter = {
       toFloor: destFloor,
       crossFloor,
       transitionNode,
+      selectedStaircase,
+      comparedStaircases,
       steps,
       totalDistanceMeters: Math.round(totalDist),
       estimatedTimeMinutes: Math.max(1, Math.round(totalDist / 50)),
@@ -873,6 +995,8 @@ const CampusRouter = {
         })),
         outdoorSegment: best.outdoor,
         indoorSegment: best.indoor,
+        selectedStaircase: best.indoor.selectedStaircase,
+        comparedStaircases: best.indoor.comparedStaircases,
         totalDistanceMeters: best.totalDistanceMeters,
         outdoorDistanceMeters: best.outdoor.totalDistanceMeters,
         indoorDistanceMeters: best.indoor.totalDistanceMeters,
@@ -950,9 +1074,10 @@ const CampusRouter = {
           });
         }
 
-        const isF3 = destRoom.floor === 3;
-        const targetLobbyId = isF3 ? cfg.lobbyIdF3 : cfg.lobbyIdF2;
-        const targetLobbyName = isF3 ? cfg.lobbyNameF3 : cfg.lobbyNameF2;
+        // Always start indoor leg on Floor 2 at the entrance's Floor 2 lobby;
+        // for Floor 3 destinations, Dijkstra chooses the shortest connected staircase (Central, West, or East).
+        const targetLobbyId = cfg.lobbyIdF2;
+        const targetLobbyName = cfg.lobbyNameF2;
 
         const indoorLeg = this.findIndoorRoute({
           fromId: targetLobbyId,
@@ -963,23 +1088,16 @@ const CampusRouter = {
           landmarks
         });
 
-        // Include vertical stair/lift ascent distance & instruction when destination is on Floor 3
-        const stairDistance = isF3 ? 14 : 0;
-        if (isF3) {
-          indoorLeg.crossFloor = true;
-          indoorLeg.totalDistanceMeters += stairDistance;
-          indoorLeg.steps = [
-            {
-              floor: 3,
-              toFloor: 3,
-              instruction: `Take stairs or lift from ${cfg.entrance.name} up to Floor 3 (${targetLobbyName})`,
-              distance: stairDistance,
-              isTransition: true,
-              icon: '🪜'
-            },
-            ...indoorLeg.steps
-          ];
-        }
+        indoorLeg.steps = [
+          {
+            floor: 2,
+            instruction: `Go through the ${cfg.entrance.name}`,
+            distance: 0,
+            isTransition: true,
+            icon: '🚪'
+          },
+          ...indoorLeg.steps
+        ];
 
         const totalMeters = outdoorLeg.totalDistanceMeters + indoorLeg.totalDistanceMeters;
         candidates.push({
@@ -998,7 +1116,7 @@ const CampusRouter = {
     }
 
     if (candidates.length === 0) {
-      const err = new Error('No walkable route found.');
+      const err = new Error('No walking route available.');
       err.code = 'NO_WALKING_ROUTE';
       throw err;
     }
@@ -1028,6 +1146,8 @@ const CampusRouter = {
       })),
       outdoorSegment: best.outdoor,
       indoorSegment: best.indoor,
+      selectedStaircase: best.indoor.selectedStaircase,
+      comparedStaircases: best.indoor.comparedStaircases,
       totalDistanceMeters: best.totalDistanceMeters,
       outdoorDistanceMeters: best.outdoor.totalDistanceMeters,
       indoorDistanceMeters: best.indoor.totalDistanceMeters,

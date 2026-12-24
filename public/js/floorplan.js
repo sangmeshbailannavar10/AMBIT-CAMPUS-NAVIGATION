@@ -299,6 +299,152 @@ const FloorPlanViewer = {
   clearIndoorRoute() {
     const svg = document.getElementById('floorplan-svg-route');
     if (svg) svg.innerHTML = '';
+    this.hideStackedCrossFloor();
+  },
+
+  hideStackedCrossFloor() {
+    const single = document.getElementById('floorplan-viewport');
+    const stacked = document.getElementById('floorplan-stacked-viewport');
+    if (single) single.style.display = 'flex';
+    if (stacked) {
+      stacked.style.display = 'none';
+      stacked.innerHTML = '';
+    }
+  },
+
+  renderStackedCrossFloor(indoorRes) {
+    const single = document.getElementById('floorplan-viewport');
+    const stacked = document.getElementById('floorplan-stacked-viewport');
+    if (!single || !stacked || !indoorRes || !indoorRes.crossFloor) return;
+
+    single.style.display = 'none';
+    stacked.style.display = 'flex';
+    stacked.innerHTML = '';
+
+    const firstFloor = indoorRes.fromFloor || 2;
+    const secondFloor = indoorRes.toFloor || (firstFloor === 2 ? 3 : 2);
+    const stairName = indoorRes.selectedStaircase ? indoorRes.selectedStaircase.name : 'Central Staircase';
+    const isUp = secondFloor > firstFloor;
+    const transitionText = `Take the ${stairName} ${isUp ? 'up' : 'down'} to Floor ${secondFloor}`;
+
+    const titleEl = document.getElementById('floorplan-title');
+    if (titleEl) titleEl.textContent = `Floor ${firstFloor} → Floor ${secondFloor} via ${stairName}`;
+
+    const buildFloorPane = (floorNum, subtitle, coords, stairLanding) => {
+      const plan = this.floorPlans.find(fp => fp.floorLevel === floorNum);
+      const pane = document.createElement('div');
+      pane.style.cssText = 'background:#1e293b; border:1px solid #334155; border-radius:12px; overflow:hidden; flex-shrink:0;';
+
+      const header = document.createElement('div');
+      header.style.cssText = 'display:flex; justify-content:space-between; align-items:center; padding:8px 12px; background:#0f172a; border-bottom:1px solid #334155; gap:8px; flex-wrap:wrap;';
+      header.innerHTML = `
+        <div style="font-size:0.85rem; font-weight:800; color:#38bdf8;">Floor ${floorNum} <span style="color:#cbd5e1; font-weight:600; font-size:0.78rem;">• ${subtitle}</span></div>
+        <div style="display:flex; gap:4px;">
+          <button type="button" class="zoom-btn stacked-zoom-in" style="width:28px; height:28px; font-size:0.85rem;">+</button>
+          <button type="button" class="zoom-btn stacked-zoom-out" style="width:28px; height:28px; font-size:0.85rem;">−</button>
+          <button type="button" class="zoom-btn stacked-zoom-reset" style="width:28px; height:28px; font-size:0.85rem;">⟲</button>
+        </div>
+      `;
+      pane.appendChild(header);
+
+      const scroller = document.createElement('div');
+      scroller.style.cssText = 'width:100%; overflow:auto; background:#09101d; text-align:center;';
+
+      const stage = document.createElement('div');
+      stage.style.cssText = 'position:relative; display:inline-block; width:100%; min-width:300px; transition:width 0.12s ease;';
+
+      const img = document.createElement('img');
+      img.src = plan && plan.image ? plan.image : `/assets/floor${floorNum}.jpeg`;
+      img.alt = `Floor ${floorNum} Plan`;
+      img.style.cssText = 'width:100%; height:auto; display:block;';
+      stage.appendChild(img);
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 1000 1000');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4;';
+
+      if (coords && coords.length >= 2) {
+        const ptStr = coords.map(([x, y]) => `${x * 10},${y * 10}`).join(' ');
+        const glow = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        glow.setAttribute('points', ptStr);
+        glow.setAttribute('stroke', 'rgba(2, 132, 199, 0.35)');
+        glow.setAttribute('stroke-width', '16');
+        glow.setAttribute('stroke-linecap', 'round');
+        glow.setAttribute('stroke-linejoin', 'round');
+        glow.setAttribute('fill', 'none');
+        svg.appendChild(glow);
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        line.setAttribute('points', ptStr);
+        line.setAttribute('stroke', '#0284c7');
+        line.setAttribute('stroke-width', '8');
+        line.setAttribute('stroke-linecap', 'round');
+        line.setAttribute('stroke-linejoin', 'round');
+        line.setAttribute('stroke-dasharray', '12 8');
+        line.setAttribute('fill', 'none');
+        svg.appendChild(line);
+
+        const [sx, sy] = coords[0];
+        const sc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        sc.setAttribute('cx', sx * 10); sc.setAttribute('cy', sy * 10); sc.setAttribute('r', '14');
+        sc.setAttribute('fill', '#10b981'); sc.setAttribute('stroke', '#ffffff'); sc.setAttribute('stroke-width', '4');
+        svg.appendChild(sc);
+
+        const [ex, ey] = coords[coords.length - 1];
+        const ec = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ec.setAttribute('cx', ex * 10); ec.setAttribute('cy', ey * 10); ec.setAttribute('r', '14');
+        ec.setAttribute('fill', '#c53b1c'); ec.setAttribute('stroke', '#ffffff'); ec.setAttribute('stroke-width', '4');
+        svg.appendChild(ec);
+      }
+      stage.appendChild(svg);
+
+      // Selected staircase marker + room pins on this floor
+      const pinsLayer = document.createElement('div');
+      pinsLayer.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:5;';
+
+      if (stairLanding && stairLanding.x != null && stairLanding.y != null) {
+        const stBadge = document.createElement('div');
+        stBadge.className = 'stair-marker-pin';
+        stBadge.style.cssText += `left:${stairLanding.x}%; top:${stairLanding.y}%; background:#7c2d12; border-color:#facc15; color:#fef08a; font-size:0.72rem; padding:3px 8px;`;
+        stBadge.textContent = `🪜 ${stairName}`;
+        pinsLayer.appendChild(stBadge);
+      }
+
+      this.allRooms.filter(r => r.floor === floorNum && r.status === 'published' && r.coordX != null).forEach(r => {
+        const pin = document.createElement('div');
+        pin.className = 'room-marker-pin';
+        pin.style.cssText = `left:${r.coordX}%; top:${r.coordY}%; pointer-events:auto;`;
+        pin.title = r.name;
+        pin.innerHTML = `<div class="room-pin-beacon" style="width:18px; height:18px; font-size:0.55rem;">•</div>`;
+        pinsLayer.appendChild(pin);
+      });
+
+      stage.appendChild(pinsLayer);
+      scroller.appendChild(stage);
+      pane.appendChild(scroller);
+
+      let pct = 100;
+      header.querySelector('.stacked-zoom-in').onclick = () => { pct = Math.min(250, pct + 25); stage.style.width = `${pct}%`; };
+      header.querySelector('.stacked-zoom-out').onclick = () => { pct = Math.max(75, pct - 25); stage.style.width = `${pct}%`; };
+      header.querySelector('.stacked-zoom-reset').onclick = () => { pct = 100; stage.style.width = '100%'; scroller.scrollTop = 0; scroller.scrollLeft = 0; };
+
+      return pane;
+    };
+
+    const topCoords = indoorRes.coordinatesByFloor ? indoorRes.coordinatesByFloor[firstFloor] : [];
+    const botCoords = indoorRes.coordinatesByFloor ? indoorRes.coordinatesByFloor[secondFloor] : [];
+    const startLanding = indoorRes.selectedStaircase ? indoorRes.selectedStaircase.startLanding : null;
+    const destLanding = indoorRes.selectedStaircase ? indoorRes.selectedStaircase.destLanding : null;
+
+    stacked.appendChild(buildFloorPane(firstFloor, `${indoorRes.fromName} to ${stairName}`, topCoords, startLanding));
+
+    const transBanner = document.createElement('div');
+    transBanner.style.cssText = 'background:linear-gradient(90deg, #0f766e, #0284c7); color:#ffffff; padding:10px 16px; border-radius:10px; font-weight:800; font-size:0.9rem; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 4px 12px rgba(0,0,0,0.3); flex-shrink:0;';
+    transBanner.innerHTML = `<span>🪜</span><span>${transitionText}</span>`;
+    stacked.appendChild(transBanner);
+
+    stacked.appendChild(buildFloorPane(secondFloor, `${stairName} to ${indoorRes.toName}`, botCoords, destLanding));
   },
 
   renderRoomPins() {
