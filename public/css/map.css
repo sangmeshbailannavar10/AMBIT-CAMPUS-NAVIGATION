@@ -709,9 +709,9 @@
 .floorplan-stage {
   position: relative;
   transform-origin: center center;
-  transition: transform 0.05s ease-out;
   user-select: none;
   flex-shrink: 0;
+  will-change: transform;
 }
 
 .floorplan-image {
@@ -740,18 +740,20 @@
   box-shadow: 0 2px 6px rgba(0,0,0,0.45);
 }
 
-/* Floor Plan Room Pin Markers */
+/* Floor Plan Room Pin Markers (stable on hover — no shake/jitter) */
 .room-marker-pin {
   position: absolute;
   transform: translate(-50%, -50%);
   cursor: pointer;
   z-index: 5;
-  transition: transform 0.2s ease;
 }
 
 .room-marker-pin:hover {
-  transform: translate(-50%, -50%) scale(1.25);
   z-index: 10;
+}
+
+.room-marker-pin:hover .room-pin-beacon {
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.85), 0 0 10px rgba(197, 59, 28, 0.8);
 }
 
 .room-pin-beacon {
@@ -873,6 +875,271 @@
   font-size: 0.82rem;
   color: #166534;
   margin-bottom: 1rem;
+}
+
+/* Always-visible map labels (Outdoor Leaflet + Floor 2/3 Plans) */
+.map-always-label {
+  background: rgba(15, 23, 42, 0.88) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.55) !important;
+  border-radius: 5px !important;
+  padding: 1px 5px !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  line-height: 1.25 !important;
+  white-space: nowrap !important;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45) !important;
+  pointer-events: none !important;
+}
+
+.map-always-label::before {
+  display: none !important;
+}
+
+.map-always-label.priority-label {
+  background: #c53b1c !important;
+  border-color: #ffffff !important;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  z-index: 900 !important;
+}
+
+.floor-pin-wrap {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.floor-pin-wrap.priority-pin {
+  z-index: 15;
+}
+
+.floor-pin-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #c53b1c;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  flex-shrink: 0;
+}
+
+.floor-pin-dot.lobby-dot {
+  background: #16a34a;
+}
+
+.floor-pin-dot.stair-dot {
+  background: #eab308;
+}
+
+.floor-pin-label {
+  background: rgba(15, 23, 42, 0.88);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+
+.floor-pin-wrap.priority-pin .floor-pin-label {
+  background: #0f766e;
+  border-color: #5eead4;
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+@media (max-width: 768px) {
+  .map-always-label,
+  .floor-pin-label {
+    font-size: 8.5px !important;
+    padding: 1px 4px !important;
+  }
+}
+
+/* ========================================================
+   STACKED COMPLETE ROUTE VIEW (Outdoor / Floor 2 / Floor 3)
+   ======================================================== */
+.route-stacked-viewport {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #09101d;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+}
+
+.stacked-segment-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.stacked-segment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.stacked-segment-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stacked-segment-badge {
+  background: var(--ambit-rust-500);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.stacked-map-box {
+  width: 100%;
+  height: 380px;
+  background: #09101d;
+  position: relative;
+  overflow: hidden;
+}
+
+.stacked-floor-scroller {
+  width: 100%;
+  overflow: auto;
+  background: #09101d;
+  text-align: center;
+  max-height: 440px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.stacked-floor-stage {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  min-width: 280px;
+}
+
+.stacked-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 10px 12px;
+  background: #0f172a;
+  border-top: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stacked-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+.stacked-step-num {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ambit-rust-500);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.stacked-transition-banner {
+  background: linear-gradient(90deg, #0f766e, #0284c7);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.mobile-edit-route-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .route-stacked-viewport {
+    padding: 8px;
+    gap: 10px;
+    padding-bottom: 72px;
+  }
+
+  .stacked-map-box {
+    height: 240px;
+  }
+
+  .stacked-floor-scroller {
+    max-height: 300px;
+  }
+
+  .mobile-edit-route-btn {
+    display: inline-flex;
+  }
+
+  .floorplan-toolbar {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  #floorplan-title {
+    font-size: 0.78rem !important;
+    width: 100%;
+    order: 3;
+  }
+
+  .route-inputs-card {
+    padding: 10px !important;
+  }
+
+  .route-select {
+    font-size: 0.85rem !important;
+    padding: 8px 10px !important;
+  }
+
+  .campus-sidebar {
+    overflow-x: hidden;
+  }
 }
 
 /* ========================================================

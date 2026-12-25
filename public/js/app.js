@@ -454,42 +454,24 @@ const App = {
 
       this.activeRouteData = result;
 
-      if (result.mode === 'outdoor-only') {
-        this.activeRouteStage = 'outdoor';
-        this.showCanvasLayer('outdoor');
-        CampusMap.drawRoute(result.pathCoordinates);
-      } else if (result.mode === 'indoor-only' || result.mode === 'indoor-to-outdoor') {
-        const startFloor = result.indoorSegment.fromFloor || 2;
-        this.activeRouteStage = startFloor === 2 ? 'floor-2' : 'floor-3';
-        this.showCanvasLayer('floorplan');
-        FloorPlanViewer.activeRoute = result.indoorSegment;
-        if (result.indoorSegment.crossFloor) {
-          FloorPlanViewer.renderStackedCrossFloor(result.indoorSegment);
-        } else {
-          FloorPlanViewer.hideStackedCrossFloor();
-          FloorPlanViewer.loadFloor(startFloor);
-          const coords = result.indoorSegment.coordinatesByFloor[startFloor];
-          if (coords && coords.length >= 2) {
-            setTimeout(() => FloorPlanViewer.drawIndoorRoute(coords), 150);
-          }
-        }
-      } else if (result.mode === 'outdoor-to-indoor') {
-        // Show outdoor segment first!
-        this.activeRouteStage = 'outdoor';
-        this.showCanvasLayer('outdoor');
-        CampusMap.drawRoute(result.pathCoordinates);
-
-        // If live GPS already puts user at the chosen entrance with good accuracy, auto-switch!
-        if (CampusMap.userLocation && CampusMap.userLocation.accuracy <= 25 && result.chosenEntrance) {
-          const d = CampusRouter.distance(CampusMap.userLocation.lat, CampusMap.userLocation.lng, result.chosenEntrance.lat, result.chosenEntrance.lng);
-          if (d <= 22) {
-            this.confirmEntranceArrival(true);
-          }
-        }
-      }
+      // Always render the complete route as vertically stacked maps in walking order
+      this.activeRouteStage = result.mode === 'outdoor-only' ? 'outdoor' :
+        (result.indoorSegment && result.indoorSegment.fromFloor === 3 ? 'floor-3' : 'floor-2');
+      this.showCanvasLayer('floorplan');
+      FloorPlanViewer.activeRoute = result.indoorSegment || null;
+      FloorPlanViewer.renderStackedCompleteRoute(result);
 
       this.renderRouteResult(result);
       this.showActiveNavBanner(result);
+
+      // On mobile (<= 768px), collapse sidebar drawer so the first route map is immediately visible
+      if (window.innerWidth <= 768) {
+        const sidebar = document.getElementById('campus-sidebar');
+        if (sidebar) {
+          sidebar.classList.remove('expanded');
+          sidebar.classList.add('collapsed');
+        }
+      }
     } catch (err) {
       if (err.code === 'OUTSIDE_WALKWAY_RANGE') {
         if (!silent) this.showToast(err.message, 'warning');
@@ -510,7 +492,10 @@ const App = {
       if (outdoorCanvas) outdoorCanvas.style.display = 'none';
       if (floatingControls) floatingControls.style.display = 'none';
       if (noticeBanner) noticeBanner.style.display = 'none';
-      setTimeout(() => FloorPlanViewer.fitToViewport(), 40);
+      const stacked = document.getElementById('route-stacked-viewport');
+      if (!stacked || stacked.style.display === 'none') {
+        setTimeout(() => FloorPlanViewer.fitToViewport(), 40);
+      }
     } else {
       if (fpCanvas) fpCanvas.style.display = 'none';
       if (outdoorCanvas) outdoorCanvas.style.display = 'block';
@@ -914,11 +899,21 @@ const App = {
     }
   },
 
+  openMobileDirectionsEditor() {
+    const sidebar = document.getElementById('campus-sidebar');
+    if (sidebar) {
+      sidebar.classList.remove('collapsed');
+      sidebar.classList.add('expanded');
+    }
+    this.switchSidebarTab('directions');
+  },
+
   stopActiveNavigation() {
     this.stopVoiceDirections();
     CampusMap.clearRoute();
     FloorPlanViewer.activeRoute = null;
     FloorPlanViewer.clearIndoorRoute();
+    this.showCanvasLayer('outdoor');
     document.getElementById('active-nav-banner')?.classList.remove('visible');
     document.getElementById('route-summary-box')?.classList.remove('visible');
     this.activeRouteData = null;

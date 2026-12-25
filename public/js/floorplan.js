@@ -296,20 +296,364 @@ const FloorPlanViewer = {
     svg.appendChild(endCircle);
   },
 
+  stackedLeafletMaps: [],
+
   clearIndoorRoute() {
     const svg = document.getElementById('floorplan-svg-route');
     if (svg) svg.innerHTML = '';
     this.hideStackedCrossFloor();
   },
 
+  destroyStackedMaps() {
+    if (this.stackedLeafletMaps && this.stackedLeafletMaps.length > 0) {
+      this.stackedLeafletMaps.forEach(m => {
+        try { m.remove(); } catch (e) {}
+      });
+      this.stackedLeafletMaps = [];
+    }
+  },
+
   hideStackedCrossFloor() {
+    this.destroyStackedMaps();
     const single = document.getElementById('floorplan-viewport');
     const stacked = document.getElementById('floorplan-stacked-viewport');
+    const completeStacked = document.getElementById('route-stacked-viewport');
     if (single) single.style.display = 'flex';
     if (stacked) {
       stacked.style.display = 'none';
       stacked.innerHTML = '';
     }
+    if (completeStacked) {
+      completeStacked.style.display = 'none';
+      completeStacked.innerHTML = '';
+    }
+  },
+
+  renderStackedCompleteRoute(result) {
+    this.destroyStackedMaps();
+    const single = document.getElementById('floorplan-viewport');
+    const legacyStacked = document.getElementById('floorplan-stacked-viewport');
+    const container = document.getElementById('route-stacked-viewport');
+    if (!container || !result) return;
+
+    if (single) single.style.display = 'none';
+    if (legacyStacked) { legacyStacked.style.display = 'none'; legacyStacked.innerHTML = ''; }
+    container.style.display = 'flex';
+    container.innerHTML = '';
+
+    const mode = result.mode;
+    const outSeg = result.outdoorSegment;
+    const inSeg = result.indoorSegment;
+    const stairName = (inSeg && inSeg.selectedStaircase ? inSeg.selectedStaircase.name : null) ||
+                      (result.selectedStaircase ? result.selectedStaircase.name : 'Central Staircase');
+    const entName = result.chosenEntrance ? result.chosenEntrance.name : 'Entrance';
+
+    const titleEl = document.getElementById('floorplan-title');
+    if (titleEl) {
+      titleEl.textContent = `Total: ~${result.totalDistanceMeters} m • ~${result.estimatedTimeMinutes} min walk`;
+    }
+
+    // Helper: create step list HTML for a map card
+    const buildStepsList = (stepsArr, isApprox = false) => {
+      const ul = document.createElement('ul');
+      ul.className = 'stacked-steps-list';
+      const filtered = (stepsArr || []).filter(s => s && s.instruction);
+      if (filtered.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'stacked-step-row';
+        li.innerHTML = `<span class="stacked-step-num">1</span><span>Follow the highlighted route</span>`;
+        ul.appendChild(li);
+        return ul;
+      }
+      filtered.forEach((s, idx) => {
+        const li = document.createElement('li');
+        li.className = 'stacked-step-row';
+        const distBadge = s.distance > 0
+          ? ` <span style="color:#94a3b8; font-size:0.76rem;">(${isApprox ? '~' : ''}${Math.round(s.distance)} m${isApprox ? ' approx.' : ''})</span>`
+          : '';
+        li.innerHTML = `<span class="stacked-step-num">${idx + 1}</span><span>${s.instruction}${distBadge}</span>`;
+        ul.appendChild(li);
+      });
+      return ul;
+    };
+
+    const addTransition = (text, icon = '➡️') => {
+      const banner = document.createElement('div');
+      banner.className = 'stacked-transition-banner';
+      banner.innerHTML = `<span>${icon}</span><span>${text}</span>`;
+      container.appendChild(banner);
+    };
+
+    const addOutdoorCard = (subtitle, coords, stepsArr) => {
+      const card = document.createElement('div');
+      card.className = 'stacked-segment-card';
+      const header = document.createElement('div');
+      header.className = 'stacked-segment-header';
+      header.innerHTML = `
+        <div class="stacked-segment-title">
+          <span class="stacked-segment-badge">Outdoor</span>
+          <span>${subtitle}</span>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm mobile-edit-route-btn" onclick="App.openMobileDirectionsEditor()" style="padding:3px 8px; font-size:0.72rem;">✏️ Edit</button>
+      `;
+      card.appendChild(header);
+
+      const mapBox = document.createElement('div');
+      mapBox.className = 'stacked-map-box';
+      card.appendChild(mapBox);
+      container.appendChild(card);
+
+      // Initialize Leaflet satellite map matching the main campus view (Image 2 style)
+      if (typeof L !== 'undefined') {
+        const imageBounds = [
+          [15.8540, 74.5745],
+          [15.8580, 74.5795]
+        ];
+        const lMap = L.map(mapBox, {
+          zoomControl: true,
+          attributionControl: false,
+          scrollWheelZoom: false
+        }).setView([15.8560, 74.5769], 17);
+
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+          maxZoom: 20
+        }).addTo(lMap);
+
+        // Add calibrated campus satellite image with labels & building details
+        L.imageOverlay('/assets/campus-satellite.png', imageBounds, {
+          opacity: 0.92,
+          interactive: false
+        }).addTo(lMap);
+
+        // Resolve the exact two outdoor segment endpoints (start & end names + colors)
+        const landmarks = (typeof App !== 'undefined' && Array.isArray(App.landmarks))
+          ? App.landmarks
+          : ((window.App && Array.isArray(window.App.landmarks)) ? window.App.landmarks : []);
+        const fromSelEl = document.getElementById('route-from-select');
+        const toSelEl = document.getElementById('route-to-select');
+        const fromVal = fromSelEl ? fromSelEl.value : '';
+        const toVal = toSelEl ? toSelEl.value : '';
+        const fromLm = landmarks.find(l => l.id === fromVal) || null;
+        const toLm = landmarks.find(l => l.id === toVal) || null;
+
+        let outStartName = 'Start';
+        let outEndName = 'Destination';
+        let outStartPos = (coords && coords.length >= 1) ? coords[0] : null;
+        let outEndPos = (coords && coords.length >= 2) ? coords[coords.length - 1] : null;
+
+        if (mode === 'outdoor-only') {
+          outStartName = fromVal === 'my-location' ? 'My Location' : (fromLm ? fromLm.name : 'Start');
+          outEndName = toLm ? toLm.name : 'Destination';
+        } else if (mode === 'outdoor-to-indoor') {
+          outStartName = fromVal === 'my-location' ? 'My Location' : (fromLm ? fromLm.name : 'Start');
+          outEndName = result.chosenEntrance ? result.chosenEntrance.name : 'Entrance';
+        } else if (mode === 'indoor-to-outdoor') {
+          outStartName = result.chosenEntrance ? result.chosenEntrance.name : 'Entrance';
+          outEndName = toLm ? toLm.name : 'Destination';
+        }
+
+        // Draw the selected outdoor route with red-orange dashed style (Image 2)
+        let routeLine = null;
+        if (coords && coords.length >= 2) {
+          routeLine = L.polyline(coords, {
+            color: '#c53b1c',
+            weight: 5,
+            opacity: 0.95,
+            dashArray: '8, 7',
+            lineCap: 'round'
+          }).addTo(lMap);
+        }
+
+        // Render always-visible endpoint markers + inline name labels (immune to tooltip/z-index bugs)
+        const addEndpointPin = (pos, label, bgColor) => {
+          if (!pos || !label) return;
+          const icon = L.divIcon({
+            className: 'custom-endpoint-pin',
+            html: `<div style="display:inline-flex; align-items:center; gap:5px; transform:translate(-11px, -11px); white-space:nowrap; pointer-events:none;">
+              <span style="width:22px; height:22px; border-radius:50%; background:${bgColor}; border:2.5px solid #ffffff; box-shadow:0 2px 6px rgba(0,0,0,0.55); display:inline-block; flex-shrink:0;"></span>
+              <span style="background:${bgColor}; color:#ffffff; border:1.5px solid #ffffff; border-radius:5px; padding:2px 6px; font-size:11px; font-weight:800; line-height:1.2; box-shadow:0 2px 6px rgba(0,0,0,0.5);">${label}</span>
+            </div>`,
+            iconSize: [0, 0],
+            iconAnchor: [0, 0]
+          });
+          L.marker(pos, { icon, zIndexOffset: 2000, interactive: false }).addTo(lMap);
+        };
+
+        addEndpointPin(outStartPos, outStartName, '#10b981');
+        addEndpointPin(outEndPos, outEndName, '#c53b1c');
+
+        if (routeLine) {
+          setTimeout(() => {
+            lMap.invalidateSize();
+            lMap.fitBounds(routeLine.getBounds(), { paddingTopLeft: [42, 42], paddingBottomRight: [96, 42], maxZoom: 18 });
+          }, 120);
+        } else if (outStartPos) {
+          lMap.setView(outStartPos, 18);
+          setTimeout(() => lMap.invalidateSize(), 120);
+        } else {
+          setTimeout(() => {
+            lMap.invalidateSize();
+            lMap.fitBounds(imageBounds, { padding: [8, 8] });
+          }, 120);
+        }
+        this.stackedLeafletMaps.push(lMap);
+      }
+    };
+
+    const addFloorCard = (floorNum, subtitle, coords, stairLanding, stepsArr) => {
+      const plan = this.floorPlans.find(fp => fp.floorLevel === floorNum);
+      const card = document.createElement('div');
+      card.className = 'stacked-segment-card';
+
+      const header = document.createElement('div');
+      header.className = 'stacked-segment-header';
+      header.innerHTML = `
+        <div class="stacked-segment-title">
+          <span class="stacked-segment-badge" style="background:${floorNum === 2 ? '#0284c7' : '#0f766e'};">Floor ${floorNum}</span>
+          <span style="color:#e2e8f0; font-weight:600; font-size:0.8rem;">${subtitle}</span>
+        </div>
+        <div style="display:flex; gap:4px; align-items:center;">
+          <button type="button" class="zoom-btn stacked-zoom-in" style="width:28px; height:28px; font-size:0.85rem;">+</button>
+          <button type="button" class="zoom-btn stacked-zoom-out" style="width:28px; height:28px; font-size:0.85rem;">−</button>
+          <button type="button" class="zoom-btn stacked-zoom-reset" style="width:28px; height:28px; font-size:0.85rem;">⟲</button>
+        </div>
+      `;
+      card.appendChild(header);
+
+      const scroller = document.createElement('div');
+      scroller.className = 'stacked-floor-scroller';
+
+      const stage = document.createElement('div');
+      stage.className = 'stacked-floor-stage';
+
+      const img = document.createElement('img');
+      img.src = plan && plan.image ? plan.image : `/assets/floor${floorNum}.jpeg`;
+      img.alt = `Floor ${floorNum} Plan`;
+      img.style.cssText = 'width:100%; height:auto; display:block;';
+      stage.appendChild(img);
+
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 1000 1000');
+      svg.setAttribute('preserveAspectRatio', 'none');
+      svg.style.cssText = 'position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:4;';
+
+      if (coords && coords.length >= 2) {
+        const ptStr = coords.map(([x, y]) => `${x * 10},${y * 10}`).join(' ');
+        const glow = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        glow.setAttribute('points', ptStr);
+        glow.setAttribute('stroke', 'rgba(2, 132, 199, 0.35)');
+        glow.setAttribute('stroke-width', '16');
+        glow.setAttribute('stroke-linecap', 'round');
+        glow.setAttribute('stroke-linejoin', 'round');
+        glow.setAttribute('fill', 'none');
+        svg.appendChild(glow);
+
+        const line = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        line.setAttribute('points', ptStr);
+        line.setAttribute('stroke', '#0284c7');
+        line.setAttribute('stroke-width', '8');
+        line.setAttribute('stroke-linecap', 'round');
+        line.setAttribute('stroke-linejoin', 'round');
+        line.setAttribute('stroke-dasharray', '12 8');
+        line.setAttribute('fill', 'none');
+        svg.appendChild(line);
+
+        const [sx, sy] = coords[0];
+        const sc = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        sc.setAttribute('cx', sx * 10); sc.setAttribute('cy', sy * 10); sc.setAttribute('r', '14');
+        sc.setAttribute('fill', '#10b981'); sc.setAttribute('stroke', '#ffffff'); sc.setAttribute('stroke-width', '4');
+        svg.appendChild(sc);
+
+        const [ex, ey] = coords[coords.length - 1];
+        const ec = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        ec.setAttribute('cx', ex * 10); ec.setAttribute('cy', ey * 10); ec.setAttribute('r', '14');
+        ec.setAttribute('fill', '#c53b1c'); ec.setAttribute('stroke', '#ffffff'); ec.setAttribute('stroke-width', '4');
+        svg.appendChild(ec);
+      }
+      stage.appendChild(svg);
+
+      const pinsLayer = document.createElement('div');
+      pinsLayer.style.cssText = 'position:absolute; inset:0; pointer-events:none; z-index:5;';
+
+      // Show ONLY the selected From / To location labels on the floor where they belong
+      const selectedRoomIds = new Set();
+      const fromSelId = document.getElementById('route-from-select')?.value;
+      const toSelId = document.getElementById('route-to-select')?.value;
+      if (fromSelId) selectedRoomIds.add(fromSelId);
+      if (toSelId) selectedRoomIds.add(toSelId);
+
+      this.allRooms
+        .filter(r => r.floor === floorNum && selectedRoomIds.has(r.id) && r.coordX != null && r.coordY != null)
+        .forEach(r => {
+          const isStart = r.id === fromSelId;
+          const wrap = document.createElement('div');
+          wrap.className = 'floor-pin-wrap priority-pin';
+          wrap.style.left = `${r.coordX}%`;
+          wrap.style.top = `${r.coordY}%`;
+          const dotColor = isStart ? '#10b981' : '#c53b1c';
+          wrap.innerHTML = `<span class="floor-pin-dot" style="background:${dotColor};"></span><span class="floor-pin-label" style="background:${dotColor}; border-color:#ffffff;">${r.name}</span>`;
+          pinsLayer.appendChild(wrap);
+        });
+
+      stage.appendChild(pinsLayer);
+      scroller.appendChild(stage);
+      card.appendChild(scroller);
+      container.appendChild(card);
+
+      let pct = 100;
+      header.querySelector('.stacked-zoom-in').onclick = () => { pct = Math.min(250, pct + 25); stage.style.width = `${pct}%`; };
+      header.querySelector('.stacked-zoom-out').onclick = () => { pct = Math.max(80, pct - 25); stage.style.width = `${pct}%`; };
+      header.querySelector('.stacked-zoom-reset').onclick = () => { pct = 100; stage.style.width = '100%'; scroller.scrollTop = 0; scroller.scrollLeft = 0; };
+    };
+
+    const getFloorSteps = (floorNum) => (inSeg && inSeg.steps ? inSeg.steps.filter(s => s.floor === floorNum && !s.isTransition) : []);
+    const getOutSteps = () => (outSeg && outSeg.steps ? outSeg.steps : []);
+
+    // Build maps strictly in walking order!
+    // Outdoor-to-indoor: show ONLY Outdoor + destination floor (omit intermediate Floor 2 for Floor 3 destinations)
+    if (mode === 'outdoor-only') {
+      addOutdoorCard('Campus Walkway Route', outSeg ? outSeg.pathCoordinates : result.pathCoordinates, getOutSteps());
+    } else if (mode === 'outdoor-to-indoor') {
+      addOutdoorCard(`To ${entName}`, outSeg ? outSeg.pathCoordinates : result.pathCoordinates, getOutSteps());
+
+      if (inSeg && inSeg.crossFloor) {
+        const f2 = inSeg.toFloor || 3;
+        const destL = inSeg.selectedStaircase ? inSeg.selectedStaircase.destLanding : null;
+        addTransition(`Enter through ${entName}, then follow the corridor to the ${stairName} and go up to Floor ${f2}.`, '🪜');
+        addFloorCard(f2, `${stairName} to ${inSeg.toName}`, inSeg.coordinatesByFloor[f2], destL, getFloorSteps(f2));
+      } else if (inSeg) {
+        const f = inSeg.toFloor || 2;
+        addTransition(`Enter through the ${entName}`, '🚪');
+        addFloorCard(f, `Lobby to ${inSeg.toName}`, inSeg.coordinatesByFloor[f], null, getFloorSteps(f));
+      }
+    } else if (mode === 'indoor-to-outdoor') {
+      if (inSeg && inSeg.crossFloor) {
+        const f1 = inSeg.fromFloor || 3;
+        const startL = inSeg.selectedStaircase ? inSeg.selectedStaircase.startLanding : null;
+        addFloorCard(f1, `${inSeg.fromName} to ${stairName}`, inSeg.coordinatesByFloor[f1], startL, getFloorSteps(f1));
+        addTransition(`Take the ${stairName} down to Floor 2 and exit through ${entName}.`, '🚪');
+      } else if (inSeg) {
+        const f = inSeg.fromFloor || 2;
+        addFloorCard(f, `${inSeg.fromName} to ${entName} Lobby`, inSeg.coordinatesByFloor[f], null, getFloorSteps(f));
+        addTransition(`Exit through the ${entName}`, '🚪');
+      }
+      addOutdoorCard(`From ${entName} to Destination`, outSeg ? outSeg.pathCoordinates : result.pathCoordinates, getOutSteps());
+    } else if (mode === 'indoor-only' && inSeg) {
+      if (inSeg.crossFloor) {
+        const f1 = inSeg.fromFloor || 2;
+        const f2 = inSeg.toFloor || 3;
+        const startL = inSeg.selectedStaircase ? inSeg.selectedStaircase.startLanding : null;
+        const destL = inSeg.selectedStaircase ? inSeg.selectedStaircase.destLanding : null;
+        addFloorCard(f1, `${inSeg.fromName} to ${stairName}`, inSeg.coordinatesByFloor[f1], startL, getFloorSteps(f1));
+        addTransition(`Take the ${stairName} ${f2 > f1 ? 'up' : 'down'} to Floor ${f2}`, '🪜');
+        addFloorCard(f2, `${stairName} to ${inSeg.toName}`, inSeg.coordinatesByFloor[f2], destL, getFloorSteps(f2));
+      } else {
+        const f = inSeg.fromFloor || 2;
+        addFloorCard(f, `${inSeg.fromName} to ${inSeg.toName}`, inSeg.coordinatesByFloor[f], null, getFloorSteps(f));
+      }
+    }
+
+    container.scrollTop = 0;
   },
 
   renderStackedCrossFloor(indoorRes) {
