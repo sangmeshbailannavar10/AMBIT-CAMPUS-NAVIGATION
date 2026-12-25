@@ -328,8 +328,8 @@ const CampusRouter = {
       if (!currentWalkStep) return;
       const d = Math.round(currentWalkStep.distance);
       currentWalkStep.instruction = currentWalkStep.isFirst
-        ? `Follow the highlighted path for ${d} m`
-        : `Walk straight for ${d} m`;
+        ? 'Follow the highlighted path'
+        : 'Walk straight';
       currentWalkStep.distance = d;
       steps.push(currentWalkStep);
       currentWalkStep = null;
@@ -792,8 +792,8 @@ const CampusRouter = {
       if (!currentInWalk) return;
       const d = Math.round(currentInWalk.distance);
       currentInWalk.instruction = currentInWalk.isFirst
-        ? `Follow the highlighted path for ~${d} m`
-        : `Walk straight for ~${d} m`;
+        ? 'Follow the highlighted path'
+        : 'Walk straight';
       currentInWalk.distance = d;
       steps.push(currentInWalk);
       currentInWalk = null;

@@ -738,14 +738,10 @@ const App = {
           li.style.borderRadius = '6px';
           li.style.padding = '6px';
         }
-        const distText = step.distance > 0
-          ? `<div class="step-distance">${step.layer && step.layer !== 'outdoor' ? '~' : ''}${step.distance} m ${step.layer && step.layer !== 'outdoor' ? '(approx.)' : ''}</div>`
-          : '';
         li.innerHTML = `
           <div class="step-number">${idx + 1}</div>
           <div class="step-text">
             <div>${step.instruction}</div>
-            ${distText}
           </div>
         `;
         stepsList.appendChild(li);
