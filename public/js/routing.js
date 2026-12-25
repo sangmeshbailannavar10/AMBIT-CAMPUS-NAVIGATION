@@ -416,7 +416,7 @@ const CampusRouter = {
   // Handles Lobby -> Room, Room -> Room (same floor),
   // and Room -> Room (cross-floor via stairs/lifts)
   // --------------------------------------------------------
-  findIndoorRoute({ fromId, toId, indoorNodes, indoorEdges, rooms, landmarks }) {
+  findIndoorRoute({ fromId, toId, indoorNodes, indoorEdges, rooms, landmarks, excludeCentralStairs = false }) {
     if (!fromId || !toId) {
       throw new Error('Please select both a start point and destination for indoor directions.');
     }
@@ -690,13 +690,13 @@ const CampusRouter = {
       pathNodeIds = res.nodeIds;
       Object.assign(edgeUsed, res.edgeUsed);
     } else {
-      // Explicitly compare all 3 staircases: Central Staircase, Left Staircase, Right Staircase
+      // Compare connected staircases (exclude Central Staircase when requested for Outdoor -> Floor 3)
       const verticalEdges = graphEdges.filter(e => e.isVertical);
       const stairGroups = [
-        {
+        ...(!excludeCentralStairs ? [{
           name: 'Central Staircase',
           edges: verticalEdges.filter(e => (e.id || '').includes('central'))
-        },
+        }] : []),
         {
           name: 'Left Staircase',
           edges: verticalEdges.filter(e => (e.id || '').includes('west'))
@@ -1075,7 +1075,7 @@ const CampusRouter = {
         }
 
         // Always start indoor leg on Floor 2 at the entrance's Floor 2 lobby;
-        // for Floor 3 destinations, Dijkstra chooses the shortest connected staircase (Central, West, or East).
+        // for Outdoor -> Floor 3 destinations, use only Left or Right Staircase (exclude Central Staircase).
         const targetLobbyId = cfg.lobbyIdF2;
         const targetLobbyName = cfg.lobbyNameF2;
 
@@ -1085,7 +1085,8 @@ const CampusRouter = {
           indoorNodes,
           indoorEdges,
           rooms,
-          landmarks
+          landmarks,
+          excludeCentralStairs: destRoom.floor === 3
         });
 
         indoorLeg.steps = [
